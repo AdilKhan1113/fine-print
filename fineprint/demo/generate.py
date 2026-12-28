@@ -359,13 +359,14 @@ def generate(source: Path, out: Path) -> dict[str, int]:
         for pl in s.plans
     ]
     changes: list[dict[str, Any]] = []
-    n_versions = 0
+    index: dict[str, str] = {}
+    by_id = {s.provider.id: s.provider for s in load_all(source)}
     for path in sorted((source / "terms").glob("*.txt")):
         provider, versions = load_terms(path)
         folder = out / "terms" / provider
         folder.mkdir(parents=True, exist_ok=True)
         for v in versions:
-            n_versions += 1
+            index[terms_url(by_id[provider], v.version)] = f"{provider}/terms-{v.version}.html"
             (folder / f"terms-{v.version}.html").write_text(v.to_html(), encoding="utf-8")
             changes += [
                 {
@@ -377,6 +378,7 @@ def generate(source: Path, out: Path) -> dict[str, int]:
                 }
                 for c in v.changes
             ]
+    (out / "terms" / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
     (out / "gold_terms.json").write_text(
         json.dumps({"_notice": NOTICE, "changes": changes}, indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -385,4 +387,4 @@ def generate(source: Path, out: Path) -> dict[str, int]:
         json.dumps({"_notice": NOTICE, "now": NOW.isoformat(), "plans": plans}, indent=1) + "\n",
         encoding="utf-8",
     )
-    return {"messages": len(mails), "terms_versions": n_versions, "terms_changes": len(changes)}
+    return {"messages": len(mails), "terms_versions": len(index), "terms_changes": len(changes)}
