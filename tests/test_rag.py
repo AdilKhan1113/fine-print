@@ -115,3 +115,4 @@ def test_plan_totals_can_be_asked_about(demo: DemoRun) -> None:
 def test_without_a_model_the_closest_passages_are_shown(demo: DemoRun, problem: Exception) -> None:
     got = answer(demo, problem)
     assert got.status == "sources_only" and 1 <= len(got.citations) <= 3
+    assert any("cancellation fee of 150 AED" in c.quote for c in got.citations)

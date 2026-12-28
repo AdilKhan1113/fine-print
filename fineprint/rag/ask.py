@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date
 from typing import Literal
@@ -76,7 +77,8 @@ def _plans(store: Store) -> list[_Source]:
 
 def _sources(store: Store, embedder: Embedder, question: str, k: int, mode: Mode) -> list[_Source]:
     out = []
-    for row in search(store, embedder, question, k, mode):
+    # In reading order, not rank order. The same passages then always make the same prompt.
+    for row in sorted(search(store, embedder, question, k, mode), key=lambda r: r["id"]):
         for line in split_lines(row["body"]):
             cite = Citation(
                 quote=line.text, title=row["title"], provider=row["provider"], day=row["day"], kind=row["source_kind"],
@@ -106,12 +108,23 @@ def _as_lines(sources: list[_Source]) -> str:
     return "\n".join(out)
 
 
-def _sources_only(sources: list[_Source], why: str) -> Answer:
-    seen: dict[tuple[str | None, int | None], Citation] = {}
+def _sources_only(sources: list[_Source], question: str, why: str) -> Answer:
+    """No checked answer, so show the line of each document that shares most words with the question."""
+    asked = _stems(question)
+    best: dict[tuple[str | None, int | None], tuple[int, Citation]] = {}
     for s in sources:
-        if s.citation.kind != "plans":
-            seen.setdefault((s.citation.message_id, s.citation.snapshot_id), s.citation)
-    return Answer(status="sources_only", text=why, citations=list(seen.values())[:3])
+        if s.citation.kind == "plans":
+            continue
+        document = (s.citation.message_id, s.citation.snapshot_id)
+        shared = len(asked & _stems(s.text))
+        if document not in best or shared > best[document][0]:
+            best[document] = (shared, s.citation)
+    return Answer(status="sources_only", text=why, citations=[c for _, c in best.values()][:3])
+
+
+def _stems(text: str) -> set[str]:
+    """Words cut to their first six letters, so "cancel" meets "cancelling"."""
+    return {w[:6] for w in re.findall(r"[^\W\d_]{4,}", text.lower())}
 
 
 def ask(
@@ -138,11 +151,12 @@ def ask(
     except MissingRecording:
         return _sources_only(
             found,
+            question,
             "This demo replays recorded answers and has none for that question. These are the closest passages.",
         )
     except ModelError as exc:
         return _sources_only(
-            found, f"The model gave no answer ({exc}). These are the closest passages."
+            found, question, f"The model gave no answer ({exc}). These are the closest passages."
         )
     if not got.found or not got.answer.strip():
         return Answer(status="not_found", text=NOT_FOUND)
@@ -151,6 +165,7 @@ def ask(
     if not cited or not set(figures(got.answer)) <= known:
         return _sources_only(
             cited or found,
+            question,
             "I found something, but could not check every figure against its source. Please read the passages.",
         )
     return Answer(status="answered", text=got.answer.strip(), citations=[s.citation for s in cited])

@@ -179,7 +179,8 @@ def test_ask_and_digest(web: TestClient) -> None:
     got = web.post("/api/ask", json={"question": "What is my gym's cancellation fee?"}).json()
     assert got["status"] == "sources_only" and got["citations"]
     assert web.get("/api/digest").json()["total"] == "Your subscriptions cost 6,840 AED a year."
-    assert "attachment" in web.get("/api/digest.txt").headers["content-disposition"]
+    assert "attachment" in web.get("/api/digest.eml").headers["content-disposition"]
+    assert b"\nTo:" not in web.get("/api/digest.eml").content
 
 
 def test_import_refuses_what_it_cannot_read(web: TestClient) -> None:

@@ -9,6 +9,8 @@ import shutil
 import threading
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from email.message import EmailMessage
+from email.policy import SMTP
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Annotated, Any
@@ -35,6 +37,7 @@ from fineprint.api.models import (
     DeleteIn,
     GoogleView,
     Overview,
+    Passage,
     PlanChoice,
     PlanIn,
     PlanPatch,
@@ -44,6 +47,7 @@ from fineprint.api.models import (
     Question,
     SettingsPatch,
     SettingsView,
+    SourceView,
     Total,
     VoiceIn,
 )  # fmt: skip
@@ -241,6 +245,28 @@ def create_api(app: App, google: Google | None = None, start_worker: bool = True
         kind = "text/calendar" if path.suffix == ".ics" else "message/rfc822"
         return _download(path.read_bytes(), f"fine-print-{path.name}", kind)
 
+    @api.get("/api/source/message")
+    def message_source(id: str) -> SourceView:
+        row = store.row("SELECT id FROM messages WHERE id = %s", id)
+        if row is None:
+            raise HTTPException(404, "That email is not here any more.")
+        m = store.message(row["id"])
+        return SourceView(
+            kind="message", title=m.subject, provider=f"{m.sender_name} <{m.sender_email}>",
+            day=m.sent_at.astimezone(settings.zone).date(), passages=[Passage(title="", text=m.body)],
+        )  # fmt: skip
+
+    @api.get("/api/source/terms/{snapshot_id}")
+    def terms_source(snapshot_id: int) -> SourceView:
+        row = store.row("SELECT * FROM terms_snapshots WHERE id = %s", snapshot_id)
+        if row is None:
+            raise HTTPException(404, "Those terms are not here any more.")
+        return SourceView(
+            kind="terms", title=row["title"], provider=row["domain"],
+            day=row["fetched_at"].astimezone(settings.zone).date(), url=row["url"],
+            passages=[Passage(title=s["title"], text=s["text"]) for s in row["sections"]],
+        )  # fmt: skip
+
     # --- plans -------------------------------------------------------------------------------------
 
     @api.get("/api/plans")
@@ -321,11 +347,15 @@ def create_api(app: App, google: Google | None = None, start_worker: bool = True
     def digest() -> Digest:
         return _digest()
 
-    @api.get("/api/digest.txt")
+    @api.get("/api/digest.eml")
     def digest_file() -> Response:
-        return _download(
-            _digest().as_text().encode(), "fine-print-digest.txt", "text/plain; charset=utf-8"
-        )
+        """An unsent email with no recipient. It opens in the user's own mail app."""
+        text = _digest()
+        draft = EmailMessage(policy=SMTP)
+        draft["Subject"] = text.title
+        draft["X-Unsent"] = "1"
+        draft.set_content(text.as_text())
+        return _download(draft.as_bytes(), "fine-print-digest.eml", "message/rfc822")
 
     # --- mail in -----------------------------------------------------------------------------------
 
@@ -335,6 +365,11 @@ def create_api(app: App, google: Google | None = None, start_worker: bool = True
         if added:
             worker.start()
         return {"read": len(messages), "added": added, "repeated": repeated}
+
+    @api.post("/api/demo")
+    def load_demo() -> dict[str, int]:
+        """The synthetic mailbox that ships with the project."""
+        return take_in(list(read_file(settings.data_dir / "demo" / "mailbox.mbox", "demo")))
 
     @api.post("/api/import", max_body_size=MAX_UPLOAD)
     async def import_file(request: Request, name: str) -> dict[str, int]:
@@ -366,7 +401,7 @@ def create_api(app: App, google: Google | None = None, start_worker: bool = True
     def read_settings() -> SettingsView:
         return SettingsView(
             model=store.preference("model", settings.model),
-            model_names={"replay": f"Recorded answers ({settings.recording})", "ollama": settings.ollama_model,
+            model_names={"replay": settings.recording, "ollama": settings.ollama_model,
                          "anthropic": settings.anthropic_model},
             anthropic_key=bool(os.environ.get("ANTHROPIC_API_KEY")),
             reminder_days=store.preference("reminder_days", 3), weekend=store.preference("weekend", [5, 6]),

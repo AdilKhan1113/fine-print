@@ -152,6 +152,22 @@ class SettingsView(BaseModel):
     timezone: str
 
 
+class Passage(BaseModel):
+    title: str
+    text: str
+
+
+class SourceView(BaseModel):
+    """The full text behind a citation: an email, or one version of a company's terms."""
+
+    kind: Literal["message", "terms"]
+    title: str
+    provider: str
+    day: date
+    url: str | None = None
+    passages: list[Passage]
+
+
 class DeleteIn(Strict):
     confirm: Literal["delete everything"]
 
