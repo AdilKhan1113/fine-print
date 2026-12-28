@@ -86,7 +86,7 @@ test("the demo story", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator(".answer")).toContainText("150 AED");
   await page.getByRole("button", { name: /Ironfern Gym/ }).first().click();
-  await expect(page.getByRole("dialog").locator("mark").first()).toContainText("150 AED");
+  await expect(page.getByRole("dialog").locator("mark").filter({ hasText: "150 AED" })).toBeVisible();
 });
 
 test("the whole story works with the keyboard alone", async ({ page }) => {

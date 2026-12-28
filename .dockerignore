@@ -1,0 +1,13 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!fineprint
+!data
+!web
+web/node_modules
+web/dist
+web/test-results
+web/playwright-report
+**/__pycache__
+.env

@@ -509,14 +509,14 @@ def _models(gold: Gold, runs: Sequence[tuple[str, RunResult | None]]) -> str:
         by_id = {q["id"]: q for q in gold.questions}
         money = sum(c[4] for m in run.mail for c in m.calls)
         rows.append(
-            [name, pct(macro_f1(kinds)), pct(t.total.exact), pct(t.total.wrong_rate), f"{pct(diff.precision)} / {pct(diff.recall)}",
+            [name, pct(macro_f1(kinds)), pct(t.group(VALUES).exact), pct(t.group(VALUES).wrong_rate), f"{pct(diff.precision)} / {pct(diff.recall)}",
              of(sum(answer_right(by_id[q.id], q) for q in run.questions), len(run.questions)), f"{money:.2f} USD"]
         )  # fmt: skip
     return table(
         [
             "Model (test split)",
             "Label F1",
-            "Facts exact",
+            "Values exact",
             "Wrong among shown",
             "Terms precision / recall",
             "Ask right",

@@ -1,4 +1,4 @@
-"""Command line entry point. Run ``fineprint --help``."""
+"""Fine Print on the command line."""
 
 from __future__ import annotations
 
@@ -17,7 +17,11 @@ Demo = Annotated[
     bool, typer.Option("--demo", help="Use the synthetic mailbox, kept apart from your own mail")
 ]
 
-app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
+app = typer.Typer(
+    no_args_is_help=True,
+    add_completion=False,
+    help="Reads the emails about new prices and new terms, on this computer.",
+)
 
 
 @app.callback()

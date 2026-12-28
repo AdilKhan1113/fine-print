@@ -1,0 +1,94 @@
+# No API keys and no model: tests use a scripted model, the demo and the results replay recorded answers.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services: &postgres
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: fineprint
+          POSTGRES_PASSWORD: fineprint
+          POSTGRES_DB: fineprint
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fineprint" --health-interval 2s --health-retries 30
+    env:
+      FINEPRINT_TEST_DATABASE_URL: postgresql://fineprint:fineprint@127.0.0.1:5432/fineprint
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest -n auto --dist loadfile --cov --cov-report=term-missing:skip-covered --cov-fail-under=85
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  results:
+    name: RESULTS.md matches the code
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services: *postgres
+    env:
+      FINEPRINT_DATABASE_URL: postgresql://fineprint:fineprint@127.0.0.1:5432/fineprint
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --frozen
+      - run: uv run fineprint eval
+      - run: git diff --exit-code docs/ README.md
+
+  demo:
+    name: Demo from a fresh docker compose up
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run e2e
+        working-directory: web
+      - if: failure()
+        run: docker compose logs
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright
+          path: web/test-results
