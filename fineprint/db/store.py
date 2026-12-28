@@ -1,4 +1,4 @@
-"""Every read and write to PostgreSQL. Nothing else in the project contains SQL except retrieval."""
+"""PostgreSQL storage. Plans, terms and retrieval keep their own few queries next to their logic."""
 
 from __future__ import annotations
 
@@ -109,10 +109,10 @@ class Store:
             c.label.value, c.confidence, c.method, Jsonb([asdict(f) for f in flags]), message_id,
         )  # fmt: skip
 
-    def finish_message(self, message_id: str, meter: Meter, tool_calls: int, now: datetime) -> None:
+    def finish_message(self, message_id: str, meter: Meter, now: datetime) -> None:
         usage = {
             "model_calls": len(meter.calls),
-            "tool_calls": tool_calls,
+            "tool_calls": meter.tool_calls,
             "input_tokens": sum(u.input_tokens for u in meter.calls),
             "output_tokens": sum(u.output_tokens for u in meter.calls),
             "seconds": round(meter.seconds, 2),
@@ -127,15 +127,15 @@ class Store:
 
     def save_change(self, change: Mapping[str, Any]) -> int:
         row = self.row(
-            """INSERT INTO changes (message_id, plan_id, match, label, extraction, impact, urgency, act_by, terms, status)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """INSERT INTO changes (message_id, plan_id, match, label, extraction, impact, act_by, key_date, terms)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                ON CONFLICT (message_id) DO UPDATE SET plan_id = excluded.plan_id, match = excluded.match,
-                 extraction = excluded.extraction, impact = excluded.impact, urgency = excluded.urgency,
-                 act_by = excluded.act_by, terms = excluded.terms, status = excluded.status
+                 extraction = excluded.extraction, impact = excluded.impact, act_by = excluded.act_by,
+                 key_date = excluded.key_date, terms = excluded.terms
                RETURNING id""",
             change["message_id"], change["plan_id"], Jsonb(change["match"]), change["label"],
-            Jsonb(change["extraction"]), Jsonb(change["impact"]), change["urgency"], change["act_by"],
-            Jsonb(change["terms"]) if change["terms"] else None, change["status"],
+            Jsonb(change["extraction"]), Jsonb(change["impact"]), change["act_by"], change["key_date"],
+            Jsonb(change["terms"]) if change["terms"] else None,
         )  # fmt: skip
         assert row is not None  # noqa: S101 - RETURNING always yields a row
         return int(row["id"])
@@ -153,12 +153,13 @@ class Store:
         return next((r for r in self.changes() if r["id"] == change_id), None)
 
     def add_action(
-        self, action_id: str, change_id: int, kind: str, payload: Mapping[str, Any]
+        self, action_id: str, change_id: int, kind: str, payload: Mapping[str, Any], why: str = ""
     ) -> None:
         self.run(
-            """INSERT INTO actions (id, change_id, kind, payload) VALUES (%s, %s, %s, %s)
-               ON CONFLICT (id) DO NOTHING""",
-            action_id, change_id, kind, Jsonb(payload),
+            """INSERT INTO actions (id, change_id, kind, payload, why) VALUES (%s, %s, %s, %s, %s)
+               ON CONFLICT (id) DO UPDATE SET payload = excluded.payload, why = excluded.why
+               WHERE actions.status = 'pending'""",
+            action_id, change_id, kind, Jsonb(payload), why,
         )  # fmt: skip
 
     def actions(self, change_id: int | None = None) -> list[Row]:

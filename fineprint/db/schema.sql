@@ -54,10 +54,10 @@ CREATE TABLE IF NOT EXISTS changes (
   label         text NOT NULL,
   extraction    jsonb NOT NULL,
   impact        jsonb NOT NULL,
-  urgency       text NOT NULL,
   act_by        date,
+  key_date      date,
   terms         jsonb,
-  status        text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'past', 'done'))
+  closed        boolean NOT NULL DEFAULT false
 );
 
 CREATE TABLE IF NOT EXISTS terms_snapshots (
@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS actions (
   change_id     bigint NOT NULL REFERENCES changes ON DELETE CASCADE,
   kind          text NOT NULL CHECK (kind IN ('reminder', 'draft_cancel', 'draft_keep_price', 'review_plan')),
   payload       jsonb NOT NULL,
+  why           text NOT NULL DEFAULT '',
   status        text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'done', 'failed')),
   decided_at    timestamptz,
   result        jsonb

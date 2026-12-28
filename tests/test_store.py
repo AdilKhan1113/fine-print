@@ -50,7 +50,7 @@ def test_an_action_runs_only_after_approval_and_only_once(
     )
     change = store.save_change(
         {"message_id": m.id, "plan_id": None, "match": {}, "label": "price_change", "extraction": {},
-         "impact": {}, "urgency": "high", "act_by": None, "terms": None, "status": "open"}
+         "impact": {}, "act_by": None, "key_date": None, "terms": None}
     )  # fmt: skip
     store.add_action("a1", change, "reminder", {"title": "x"})
     with pytest.raises(PermissionError):
