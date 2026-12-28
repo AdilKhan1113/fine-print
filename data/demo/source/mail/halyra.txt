@@ -12,7 +12,7 @@ Thanks for choosing Halyra. Your {{plan_name=Fibre Home 250|Fibre Home 250}} lin
 
 Account: ending {{account_hint=4417|4417}}
 Price: {{new_price=189.00 AED|189 AED}} {{billing_period=monthly|per month}}, including VAT
-First bill: 1 September 2025
+First bill: {{renewal_date=2025-09-01|1 September 2025}}
 
 Your service is covered by our [terms and conditions]({{terms}}).
 

@@ -46,11 +46,16 @@ class Usage:
 
 @dataclass
 class Meter:
-    """Collects usage for one message and stops runaway spending."""
+    """Collects usage for one message and stops runaway spending.
 
+    A tool call is anything that leaves this process: asking a model or fetching a terms page.
+    """
+
+    max_calls: int = 6
     max_tokens: int = 40_000
     max_seconds: float = 600.0
     calls: list[Usage] = field(default_factory=list)
+    fetches: int = 0
 
     def add(self, usage: Usage) -> None:
         self.calls.append(usage)
@@ -63,7 +68,13 @@ class Meter:
     def seconds(self) -> float:
         return sum(u.seconds for u in self.calls)
 
+    @property
+    def tool_calls(self) -> int:
+        return len(self.calls) + self.fetches
+
     def check(self) -> None:
+        if self.tool_calls >= self.max_calls:
+            raise ModelError(f"tool call limit reached ({self.max_calls})")
         if self.tokens >= self.max_tokens:
             raise ModelError(f"token budget reached ({self.tokens} of {self.max_tokens})")
         if self.seconds >= self.max_seconds:

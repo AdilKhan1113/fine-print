@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     model: ModelChoice = "replay"
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3.5:4b"
+    ollama_threads: int | None = None  # let Ollama decide
     anthropic_model: str = "claude-opus-5-6"
     anthropic_effort: Literal["low", "medium", "high"] = "low"
     recordings: Path = ROOT / "data" / "recordings"
