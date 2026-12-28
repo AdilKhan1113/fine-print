@@ -153,3 +153,20 @@ split and is the only label changed after a model had seen the data.
 
 It only decides that an email needs no work. In the label scores those two therefore count as one
 class, "nothing to act on". The confusion matrix still shows them apart.
+
+## D23. What changed after the test half had been run
+
+One verifier rule. On the dev split, "new version" had been accepted as the name of a plan, so a plan name must now
+contain a capital letter or a digit. The test scores are the same with and without it. Mistakes that only show on
+the test half are listed in `RESULTS.md` and were left as they are, because fixing them one by one would turn the
+test half into a second dev half.
+
+## D24. A model that is away is not a model that is wrong
+
+A useless answer makes a field unknown. A model that cannot be reached leaves the email unread, and the page offers
+to try again. After three such emails in a row the app stops trying.
+
+## D25. The demo and the user's own mail live in separate database schemas
+
+`fineprint_demo` and `fineprint`. Deleting one does not touch the other, and synthetic mail can never end up in a
+real yearly total.
