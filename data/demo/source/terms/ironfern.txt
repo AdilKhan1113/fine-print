@@ -1,0 +1,27 @@
+@terms ironfern | Ironfern Gym Membership Agreement
+@version 2025-09-01
+## Your membership
+Your membership is personal to you and cannot be shared or transferred. Off-Peak members may use the gym between 10:00 and 16:00 on weekdays and at any time on weekends.
+## Fees
+Your monthly fee is collected on the 5th of each month. We will write to you before changing your fee.
+## Minimum term
+Your membership has a minimum term of 12 months. After the minimum term it renews for a further 12 months unless you tell us you want to leave.
+## Leaving us
+You can end your membership at the end of the minimum term by giving us 14 days' notice. There is no fee for leaving at the end of the term.
+## Pausing your membership
+You may pause your membership for up to 3 months in any year. Pausing is free of charge.
+## Health and safety
+You confirm that you are fit to exercise. Please follow the instructions of our staff and the signs on the gym floor.
+## Personal belongings
+Lockers are provided for use while you train. We are not responsible for items left in lockers overnight.
+## Your data
+We keep your contact details and visit history to run your membership. We delete visit history after 12 months.
+@version 2026-07-01
+A S price_fees @ Leaving us :: If you leave before the end of the minimum term, a cancellation fee of 150 AED applies.
+S service_changes @ Pausing your membership :: Pausing is free of charge. => Pausing costs 20 AED for each month you are away.
+R @ Health and safety :: Please follow the instructions of our staff and the signs on the gym floor. => Please follow signs on the gym floor and any instructions our staff give you.
+@version 2027-02-15
+R @ Your membership :: Your membership is personal to you and cannot be shared or transferred. => Only you can use your membership; you cannot share it or pass it on.
+R @ Fees :: We will write to you before changing your fee. => Before we change your fee, we will write to you.
+R @ Personal belongings :: We are not responsible for items left in lockers overnight. => If you leave items in a locker overnight, we are not responsible for them.
+T Leaving us => Ending your membership

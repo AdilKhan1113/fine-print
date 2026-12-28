@@ -1,0 +1,22 @@
+@terms sandquill | Sandquill Motor Policy Wording
+@version 2025-03-01
+## What is covered
+We cover damage to your car caused by an accident, fire or theft. We also cover your legal liability to other people.
+## Excess
+You pay the first 500 AED of any claim.
+## Drivers
+The policy covers you and any driver named in your schedule. Drivers under 25 are not covered unless they are named.
+## Making a claim
+Tell us about any accident within 7 days. Send us the police report as soon as you have it.
+## Renewal
+We renew your policy automatically each year unless you tell us not to. We write to you at least 30 days before the renewal date.
+## Cancelling
+You can cancel your policy at any time. We refund the premium for the days you have not used.
+## Repairs
+Repairs are carried out by a garage of your choice.
+@version 2026-09-01
+S price_fees @ Excess :: You pay the first 500 AED of any claim. => You pay the first 750 AED of any claim.
+S notice_periods @ Making a claim :: Tell us about any accident within 7 days. => Tell us about any accident within 48 hours.
+S cancellation_refunds @ Cancelling :: We refund the premium for the days you have not used. => We refund the premium for the days you have not used, less an administration fee of 100 AED.
+R @ Making a claim :: Send us the police report as soon as you have it. => As soon as you have the police report, send it to us.
+R @ What is covered :: We also cover your legal liability to other people. => Your legal liability to other people is covered too.

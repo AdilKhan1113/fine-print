@@ -1,0 +1,24 @@
+@terms nibblewagon | Nibblewagon Plus Membership Terms
+@version 2025-11-01
+## What you get
+Plus members pay no delivery fee on orders from participating restaurants. Service fees still apply.
+## Price
+The membership price is shown in the app and is charged every month.
+## Renewal
+Your membership renews every month until you cancel.
+## Cancelling
+You can cancel in the app at any time. Your benefits continue until the end of the paid month.
+## Fair use
+Plus is for personal use at up to 3 addresses.
+## Problems with an order
+If an order is wrong or late, tell us within 48 hours. We may offer a credit or a refund.
+## Your information
+We share your name, address and order with the restaurant and the rider.
+## Disputes
+You may bring a claim in the courts of the emirate where you live.
+@version 2026-12-01
+S cancellation_refunds @ Problems with an order :: We may offer a credit or a refund. => We may offer a credit but we do not give refunds.
+S service_changes @ Fair use :: Plus is for personal use at up to 3 addresses. => Plus is for personal use at 1 address.
+S data_privacy @ Your information :: We share your name, address and order with the restaurant and the rider. => We share your name, address, order and phone number with the restaurant, the rider and our advertising partners.
+S disputes @ Disputes :: You may bring a claim in the courts of the emirate where you live. => Claims must be settled by an arbitrator chosen by Nibblewagon.
+R @ What you get :: Plus members pay no delivery fee on orders from participating restaurants. => On orders from participating restaurants, Plus members pay no delivery fee.

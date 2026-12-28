@@ -1,0 +1,22 @@
+@terms ottermoon | Ottermoon Terms
+@version 2025-07-01
+## The basics
+These terms are an agreement between you and Ottermoon. They cover the apps, the website and every plan.
+## Plans and renewal
+Your plan renews each month until you cancel it. You can change plan whenever you like.
+## Payment
+We take payment at the start of each month. If a payment fails, we will try again after 3 days.
+## Cancelling and refunds
+You can cancel at any time in Settings. If you cancel within 14 days of a payment and have not watched anything, we will refund that payment.
+## Fair use
+Do not copy, record or share our programmes. We may close accounts that break this rule.
+## Disputes
+If we cannot resolve a complaint together, you may take it to the courts of your home country.
+## Contacting us
+You can reach us through the help page in the app.
+@version 2026-04-01
+S disputes @ Disputes :: If we cannot resolve a complaint together, you may take it to the courts of your home country. => If we cannot resolve a complaint together, it will be settled by binding arbitration and you give up the right to go to court.
+S cancellation_refunds @ Cancelling and refunds :: If you cancel within 14 days of a payment and have not watched anything, we will refund that payment. => Payments are not refundable, even if you have not watched anything.
+S auto_renewal @ Plans and renewal :: Your plan renews each month until you cancel it. => Your plan renews every three months until you cancel it.
+R @ Fair use :: Do not copy, record or share our programmes. => Our programmes must not be copied, recorded or shared.
+M Contacting us after The basics

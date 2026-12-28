@@ -1,0 +1,55 @@
+@provider sandquill | Sandquill Insurance | sandquill.example | en-AE
+@plan sandquill-motor | Comprehensive Motor | yearly | 7731
+@receipts sandquill-motor | style=table | on=2026-04-03 | 2026-04:1200.00
+
+=== 2026-02-26 09:30 | renewal_notice | sandquill-motor | sandquill-renewal-2026 | html
+Subject: Your motor policy is due for renewal
+Dear Sam Noor,
+
+Your {{plan_name=Comprehensive Motor|Comprehensive Motor}} policy (number ending {{account_hint=7731|7731}}) renews on {{renewal_date=2026-04-03|03/04/2026}}.
+
+| Last year's premium | {{old_price=1120.00 AED|AED 1,120.00}} |
+| This year's premium | {{new_price=1200.00 AED|AED 1,200.00}} |
+| Cover | {{billing_period=yearly|12 months}} |
+
+{{if_nothing|To make sure you stay insured, we will renew the policy and charge your card automatically}}. If you have arranged cover elsewhere, {{deadline=2026-03-20|please tell us by 20/03/2026}}. {{how_to_cancel|Call 800 0177 or reply to this email}}.
+
+Sandquill Insurance
+
+=== 2026-07-22 13:10 | terms_update | sandquill-motor | sandquill-terms | plain | terms=2026-09-01
+Subject: Revised policy wording from 1 September
+Dear Sam Noor,
+
+We have revised the wording of our motor policies. The new wording applies to your {{plan_name=Comprehensive Motor|Comprehensive Motor}} policy ending {{account_hint=7731|7731}} from {{effective_date=2026-09-01|1 September 2026}}.
+
+New wording: {{terms}}
+
+{{if_nothing|Your cover continues under the new wording without any action from you}}.
+
+Sandquill Insurance
+
+=== 2026-12-28 10:00 | terms_update | sandquill-motor | sandquill-roadside | html | arabic
+Subject: تغيير في خدمة المساعدة على الطريق / Change to roadside assistance
+عزيزي العميل، نود إبلاغك بتغيير في خدمة المساعدة على الطريق.
+
+Dear Sam Noor,
+
+From {{effective_date=2027-02-01|1 February 2027}}, roadside assistance under your {{plan_name=Comprehensive Motor|Comprehensive Motor}} policy covers four call-outs a year. It used to be unlimited.
+
+{{if_nothing|The new limit applies automatically}}. {{how_to_cancel|To talk about your options, call 800 0177}}.
+
+شكراً لثقتكم بنا
+
+=== 2027-02-16 09:30 | renewal_notice | sandquill-motor | sandquill-renewal-2027 | html
+Subject: Your motor policy is due for renewal
+Dear Sam Noor,
+
+Your {{plan_name=Comprehensive Motor|Comprehensive Motor}} policy (number ending {{account_hint=7731|7731}}) renews on {{renewal_date=2027-04-03|03/04/2027}}.
+
+| Last year's premium | {{old_price=1200.00 AED|AED 1,200.00}} |
+| This year's premium | {{new_price=1265.00 AED|AED 1,265.00}} |
+| Cover | {{billing_period=yearly|12 months}} |
+
+{{if_nothing|To make sure you stay insured, we will renew the policy and charge your card automatically}}. If you have arranged cover elsewhere, {{deadline=2027-03-20|please tell us by 20/03/2027}}. {{how_to_cancel|Call 800 0177 or reply to this email}}.
+
+Sandquill Insurance

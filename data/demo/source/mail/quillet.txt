@@ -1,0 +1,51 @@
+@provider quillet | The Morning Quillet | morningquillet.example | en-GB
+@plan quillet-digital | Digital Quarterly | quarterly | -
+@receipts quillet-digital | style=lines | on=2025-12-09,2026-03-09,2026-06-09,2026-09-09,2026-12-09 | 2025-12:9.00 2026-03:39.00 2026-09:45.00
+
+=== 2025-12-09 07:25 | signup_confirmation | quillet-digital | quillet-signup | html | terms=2025-10-01
+Subject: Thank you for subscribing to The Morning Quillet
+Dear Sam,
+
+Thank you for supporting independent journalism.
+
+Your {{plan_name=Digital Quarterly|Digital Quarterly}} subscription starts today. The first three months cost {{new_price=9.00 AED|9 AED}}. From {{trial_end_date=2026-03-09|9 March 2026}} the price is 39 AED {{billing_period=quarterly|per quarter}}.
+
+[Subscriber terms]({{terms}})
+
+=== 2026-02-23 06:30 | price_change | quillet-digital | quillet-intro-end | plain
+Subject: Your introductory rate ends on 9 March
+Dear Sam,
+
+Your introductory rate of {{old_price=9.00 AED|9 AED}} for {{plan_name=Digital Quarterly|Digital Quarterly}} ends soon. Your subscription will continue at the standard rate of {{new_price=39.00 AED|39 AED}} {{billing_period=quarterly|every three months}} from {{effective_date=2026-03-09|9 March 2026}}.
+
+{{if_nothing|Your subscription will continue unless you tell us otherwise}}. {{how_to_cancel|You can cancel online or by calling 800 0123}}, {{deadline=2026-03-08|no later than the day before the new rate starts, 8 March 2026}}.
+
+=== 2026-05-28 06:30 | renewal_notice | quillet-digital | quillet-renewal | html | french
+Subject: Your subscription renews on 9 June
+Dear Sam,
+
+This is a courtesy reminder that your {{plan_name=Digital Quarterly|Digital Quarterly}} subscription renews on {{renewal_date=2026-06-09|9 June 2026}} for {{new_price=39.00 AED|39 AED}} {{billing_period=quarterly|per quarter}}.
+
+{{if_nothing|Renewal is automatic}}. {{how_to_cancel|To stop it, visit your account page}} {{deadline=2026-06-08|by 8 June 2026}}.
+
+Vous préférez lire en français ? Notre édition du week-end arrive en juillet.
+
+=== 2026-08-03 06:30 | price_change | quillet-digital | quillet-price | html | forwarded
+Subject: Fwd: A note from our editor about subscription prices
+Dear Sam,
+
+Good reporting is expensive, and paper is not getting cheaper. From {{effective_date=2026-09-09|9th September 2026}} a {{plan_name=Digital Quarterly|Digital Quarterly}} subscription will cost {{new_price=45.00 AED|45 AED}} {{billing_period=quarterly|a quarter}}, up from {{old_price=39.00 AED|39 AED}}.
+
+{{deadline=2026-09-08|You are free to cancel before the new price takes effect}}. {{how_to_cancel|Call 800 0123 or visit your account page}}.
+
+{{if_nothing|If you decide to stay, thank you: there is nothing to do}}.
+
+=== 2026-10-12 06:30 | terms_update | quillet-digital | quillet-terms | html | terms=2026-11-15
+Subject: Updated subscriber terms
+Dear reader,
+
+We have updated our subscriber terms, which take effect on {{effective_date=2026-11-15|15 November 2026}}. The changes cover how you can cancel and how we use your data.
+
+[Read the subscriber terms]({{terms}})
+
+{{if_nothing|No action is required on your part}}.

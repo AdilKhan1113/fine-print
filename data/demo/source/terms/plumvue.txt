@@ -1,0 +1,23 @@
+@terms plumvue | Plumvue Terms of Use
+@version 2025-05-01
+## Using Plumvue
+You must be at least 18 years old to open an account. You may watch Plumvue for personal, non-commercial use only.
+## Your membership
+Your membership continues month to month until you cancel. We charge your payment method on the same day each month.
+## Cancelling
+You can cancel at any time from your account page. If you cancel, you can keep watching until the end of the month you have paid for. We do not give refunds for part months.
+## Changes to the price
+We will give you at least 30 days' notice of any price change.
+## Content
+The titles available on Plumvue change from time to time. We do not guarantee that a particular title will be available.
+## Advertising
+Plumvue Standard does not show advertising.
+## Privacy
+We collect information about what you watch to recommend titles to you. We do not share your viewing history with other companies.
+## Governing law
+These terms are governed by the laws of the United Arab Emirates.
+@version 2026-10-01
+S service_changes @ Advertising :: Plumvue Standard does not show advertising. => Plumvue Standard may show short advertisements before a title starts.
+S data_privacy @ Privacy :: We do not share your viewing history with other companies. => We may share your viewing history with advertising and measurement partners.
+R @ Content :: We do not guarantee that a particular title will be available. => We cannot promise that any particular title will be available.
+R @ Using Plumvue :: You may watch Plumvue for personal, non-commercial use only. => Plumvue is for your personal, non-commercial use only.

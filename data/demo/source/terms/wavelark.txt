@@ -1,0 +1,22 @@
+@terms wavelark | Wavelark Terms of Service
+@version 2025-08-01
+## Welcome
+These Terms of Service are a contract between you and Wavelark. By creating an account you agree to them.
+## Subscriptions
+Paid subscriptions renew automatically every month. You can cancel in the app at any time before the next billing date.
+## Free trials
+Each person may use one free trial. We charge your payment method when the trial ends unless you cancel at least 24 hours before.
+## Downloads
+You can download up to 10,000 songs for offline listening. Downloads stay on your device while your subscription is active.
+## Your content
+Playlists you make public can be seen by other listeners. You keep the rights to anything you upload.
+## Privacy
+We use your listening history to build recommendations. You can turn this off in Settings.
+## Changes to these terms
+We will let you know at least 30 days before we make important changes to these terms.
+@version 2027-01-01
+S service_changes @ Downloads :: You can download up to 10,000 songs for offline listening. => You can download up to 2,000 songs for offline listening.
+S notice_periods @ Changes to these terms :: We will let you know at least 30 days before we make important changes to these terms. => We will let you know at least 10 days before we make important changes to these terms.
+S data_privacy @ Privacy :: You can turn this off in Settings. => Your listening history is also used to train our recommendation models, and this cannot be turned off.
+R @ Welcome :: By creating an account you agree to them. => You agree to them when you create an account.
+R @ Your content :: Playlists you make public can be seen by other listeners. => Other listeners can see the playlists that you make public.

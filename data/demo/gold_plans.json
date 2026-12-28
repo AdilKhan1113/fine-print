@@ -1,0 +1,126 @@
+{
+ "_notice": "Synthetic demo data for Fine Print. Fictional companies and people.",
+ "now": "2027-02-19T08:00:00+04:00",
+ "plans": [
+  {
+   "id": "draftwhistle-pro",
+   "provider": "Draftwhistle",
+   "domain": "draftwhistle.example",
+   "name": "Draftwhistle Pro",
+   "period": "monthly",
+   "hint": null
+  },
+  {
+   "id": "halyra-home",
+   "provider": "Halyra",
+   "domain": "halyra.example",
+   "name": "Fibre Home 250",
+   "period": "monthly",
+   "hint": "4417"
+  },
+  {
+   "id": "halyra-mobile",
+   "provider": "Halyra",
+   "domain": "halyra.example",
+   "name": "Mobile Flex 20",
+   "period": "monthly",
+   "hint": "8802"
+  },
+  {
+   "id": "ironfern-offpeak",
+   "provider": "Ironfern Gym",
+   "domain": "ironfern.example",
+   "name": "Off-Peak Membership",
+   "period": "monthly",
+   "hint": "0391"
+  },
+  {
+   "id": "loftberry-desk",
+   "provider": "Loftberry",
+   "domain": "loftberry.example",
+   "name": "Hot Desk Lite",
+   "period": "monthly",
+   "hint": null
+  },
+  {
+   "id": "nibblewagon-plus",
+   "provider": "Nibblewagon",
+   "domain": "nibblewagon.example",
+   "name": "Nibblewagon Plus",
+   "period": "monthly",
+   "hint": "5520"
+  },
+  {
+   "id": "ottermoon-duo",
+   "provider": "Ottermoon",
+   "domain": "ottermoon.example",
+   "name": "Ottermoon Duo",
+   "period": "monthly",
+   "hint": null
+  },
+  {
+   "id": "parlapatch-plus",
+   "provider": "Parlapatch",
+   "domain": "parlapatch.example",
+   "name": "Parlapatch Plus",
+   "period": "monthly",
+   "hint": null
+  },
+  {
+   "id": "plumvue-standard",
+   "provider": "Plumvue",
+   "domain": "plumvue.example",
+   "name": "Plumvue Standard",
+   "period": "monthly",
+   "hint": null
+  },
+  {
+   "id": "quillet-digital",
+   "provider": "The Morning Quillet",
+   "domain": "morningquillet.example",
+   "name": "Digital Quarterly",
+   "period": "quarterly",
+   "hint": null
+  },
+  {
+   "id": "sandquill-motor",
+   "provider": "Sandquill Insurance",
+   "domain": "sandquill.example",
+   "name": "Comprehensive Motor",
+   "period": "yearly",
+   "hint": "7731"
+  },
+  {
+   "id": "stowpebble-200",
+   "provider": "Stowpebble",
+   "domain": "stowpebble.example",
+   "name": "Stowpebble 200 GB",
+   "period": "yearly",
+   "hint": "5520"
+  },
+  {
+   "id": "stowpebble-2tb",
+   "provider": "Stowpebble",
+   "domain": "stowpebble.example",
+   "name": "Stowpebble 2 TB",
+   "period": "yearly",
+   "hint": "5520"
+  },
+  {
+   "id": "wavelark-solo",
+   "provider": "Wavelark",
+   "domain": "wavelark.example",
+   "name": "Wavelark Solo",
+   "period": "monthly",
+   "hint": null
+  },
+  {
+   "id": "wavelark-family",
+   "provider": "Wavelark",
+   "domain": "wavelark.example",
+   "name": "Wavelark Family",
+   "period": "monthly",
+   "hint": null
+  }
+ ]
+}

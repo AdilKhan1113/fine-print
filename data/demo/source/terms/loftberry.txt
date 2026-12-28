@@ -1,0 +1,25 @@
+@terms loftberry | Loftberry Membership Terms
+@version 2026-01-01
+## Membership
+Your membership lets you use a shared desk on the days included in your plan. Desks are first come, first served.
+## Opening hours
+The space is open from 08:00 to 20:00, Monday to Friday.
+## Fees
+Fees are due on the 2nd of each month. Printing is charged at 1 AED per page.
+## Term and renewal
+Memberships run for six months and then renew for another six months.
+## Giving notice
+To end your membership, give us one month's notice before the renewal date.
+## Guests
+You may bring one guest a day for free.
+## Lost property
+We keep lost items for 30 days.
+## House rules
+Please take calls in the phone booths. Keep shared areas tidy.
+@version 2027-01-15
+S notice_periods @ Giving notice :: To end your membership, give us one month's notice before the renewal date. => To end your membership, give us two months' notice before the renewal date.
+S service_changes @ Guests :: You may bring one guest a day for free. => Guests are charged at 35 AED a day.
+S auto_renewal @ Term and renewal :: Memberships run for six months and then renew for another six months. => Memberships run for six months and then renew for another twelve months.
+R @ House rules :: Please take calls in the phone booths. => Please use the phone booths for calls.
+R @ Lost property :: We keep lost items for 30 days. => Lost items are kept for 30 days.
+R @ Membership :: Desks are first come, first served. => Desks are offered on a first come, first served basis.

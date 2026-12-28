@@ -1,0 +1,26 @@
+@terms halyra | Halyra General Terms and Conditions
+@version 2025-06-01
+## About these terms
+These terms apply to every home internet and mobile service you take from Halyra. Please read them together with your order confirmation.
+## Your service
+We will use reasonable care and skill to provide the service described in your order. Speeds are estimates and depend on your building and your equipment.
+## Prices and payment
+Your monthly price is shown in your order confirmation. Bills are issued on the first day of each month and are due within 14 days. If a payment fails, we may restrict your service after sending you a reminder.
+## Changes to prices
+We may change our prices once in any 12-month period. We will tell you at least 30 days before a price change takes effect. You may cancel without a fee before the new price starts.
+## Ending your contract
+You can end your contract at any time by giving us 30 days' notice. You must return the router within 14 days of the end date.
+## Our equipment
+The router belongs to Halyra at all times. You are responsible for keeping it safe while it is in your home.
+## Your information
+We use your information to provide the service, to bill you and to prevent fraud. We do not sell your personal information.
+## Complaints
+If something goes wrong, contact our support team first. We aim to resolve complaints within 10 working days.
+@version 2026-03-15
+S price_fees @ Prices and payment :: If a payment fails, we may restrict your service after sending you a reminder. => If a payment fails, we may restrict your service after sending you a reminder and charge a late payment fee of 25 AED.
+R @ Our equipment :: You are responsible for keeping it safe while it is in your home. => While the router is in your home, you are responsible for looking after it.
+R @ About these terms :: Please read them together with your order confirmation. => They should be read together with your order confirmation.
+@version 2027-03-01
++ S price_fees after Ending your contract :: Early termination :: If you end a fixed-term contract before its last day, you must pay an early termination fee equal to one month's price.
+S notice_periods @ Ending your contract :: You can end your contract at any time by giving us 30 days' notice. => You can end your contract at any time by giving us 60 days' notice.
+R @ Your service :: Speeds are estimates and depend on your building and your equipment. => The speeds we quote are estimates, and they depend on your equipment and your building.

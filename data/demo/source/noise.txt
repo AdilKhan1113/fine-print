@@ -1,0 +1,269 @@
+# Marketing and unrelated mail. {a|b} picks one option with a seeded random generator.
+# Header: === label | count | from name | from address | plain/html
+=== marketing | 6 | Halyra | offers@halyra.example | html
+Subject: {Upgrade to 500 Mbps for less than you think|Faster internet is waiting for you|Your neighbours are streaming in 4K}
+Hi Sam,
+
+{For a limited time, get Fibre Home 500 for 279 AED a month|Move up to Fibre Home 500 this week and we'll waive the setup fee|Add a second router for 15 AED a month}. Offer ends {Sunday|on the 30th|soon}.
+
+[See the offer](https://www.halyra.example/offers)
+
+=== marketing | 6 | Ironfern Gym | hello@ironfern.example | html
+Subject: {New class: Slow Strength|Bring a friend for free this weekend|Personal training packs, 20% off}
+Hi Sam,
+
+{Our new class starts on Monday at 11:00|Bring a friend on Saturday and they train for free|Buy five personal training sessions and pay 20% less}. {See you there!|Places go quickly.}
+
+[Book now](https://www.ironfern.example/classes)
+
+=== marketing | 9 | Plumvue | news@plumvue.example | html
+Subject: {New this week on Plumvue|Your weekend watchlist|Because you watched The Lighthouse Keepers|Season 2 is here}
+Hi Sam,
+
+{Harbour Lights returns with eight new episodes|Three documentaries we think you'll love|The final season of Salt & Paper is now streaming}. {Press play tonight|Watch the trailer now}.
+
+[Watch now](https://www.plumvue.example/new)
+
+=== marketing | 8 | Ottermoon | hello@ottermoon.example | html
+Subject: {We miss you, Sam|Come back for 50% less|New originals this month|Two months for the price of one}
+Hi Sam,
+
+{Come back to Ottermoon Duo and pay half price for two months|A lot has changed since you left: 14 new originals and a better app|Rejoin before the end of the month and your first month is 17.50 AED}.
+
+[Take another look](https://www.ottermoon.example/return)
+
+=== marketing | 7 | Wavelark | hey@wavelark.example | html
+Subject: {Your week in music|Fresh Friday is here|Sam, your new mixtape is ready|Try Wavelark Family free}
+Hey Sam,
+
+{You listened for 11 hours this week. Your top artist was The Paper Kites Club|Thirty new songs, picked for you|Share Wavelark with five people for AED 32 a month. First month free}.
+
+[Listen](https://www.wavelark.example/mix)
+
+=== marketing | 5 | Stowpebble | team@stowpebble.example | html
+Subject: {3 tips for tidier folders|Is your phone backed up?|Go bigger with 2 TB}
+Hi Sam,
+
+{Did you know you can pin folders to your home screen?|Turn on photo backup and never lose a picture|Get 2 TB for 310 AED a year and stop worrying about space}.
+
+[Learn more](https://www.stowpebble.example/tips)
+
+=== marketing | 4 | Sandquill Insurance | news@sandquill.example | html
+Subject: {Cover your home from 1 AED a day|Drive safely this summer|Refer a friend and earn 100 AED}
+Dear Sam Noor,
+
+{Did you know we also insure homes? Get a quote in two minutes|Check your tyres and coolant before a long drive|Refer a friend to Sandquill and you both get a 100 AED gift card}.
+
+[Read more](https://www.sandquill.example/news)
+
+=== marketing | 9 | Nibblewagon | yum@nibblewagon.example | html
+Subject: {Lunch is on its way (if you want)|40% off noodles today only|Your Friday treat|New near you: Tamarind Table}
+Hi Sam,
+
+{Get 40% off at selected restaurants until midnight|Try Tamarind Table with free delivery, always included in Plus|Order before 2pm and get a free dessert}. {Terms apply|While stocks last}.
+
+[Order now](https://www.nibblewagon.example/today)
+
+=== marketing | 4 | Draftwhistle | updates@draftwhistle.example | html
+Subject: {What's new in Draftwhistle|Meet focus mode|Webinar: write faster proposals}
+Hi Sam,
+
+{Focus mode hides everything but your words|We've rebuilt comments from the ground up|Join our free webinar on Thursday}.
+
+[Take a look](https://www.draftwhistle.example/new)
+
+=== marketing | 7 | The Morning Quillet | newsletter@morningquillet.example | html
+Subject: {The Weekend Read|Five stories you may have missed|Give the gift of good journalism}
+Dear reader,
+
+{This week: how a small port town rebuilt its harbour|The five most-read stories of the week, chosen by our editors|Give a friend a year of the Quillet for 120 AED}.
+
+[Read on](https://www.morningquillet.example/weekend)
+
+=== marketing | 7 | Parlapatch | hola@parlapatch.example | html
+Subject: {Your streak is in danger!|You're on a roll|New: Italian for travellers|Go yearly and save 30%}
+Hi Sam,
+
+{You haven't practised today. Two minutes is all it takes|You learned 34 new words this week|Switch to yearly billing and pay 107 AED for the whole year}.
+
+[Practise now](https://www.parlapatch.example/go)
+
+=== marketing | 4 | Loftberry | desk@loftberry.example | html
+Subject: {Thursday social: bring a colleague|Photography exhibition in the lounge|Need a meeting room?}
+Hello Sam,
+
+{Join us for coffee and cake at 16:00 on Thursday|Meeting rooms are 60 AED an hour for members|Our members' photography exhibition opens this week}.
+
+=== marketing | 6 | Fennel & Fig Home | hello@fennelandfig.example | html
+Subject: {End of season sale|New linen colours|Last chance: 30% off lamps}
+Hello,
+
+{Up to 50% off sofas and rugs this week only|Our new linen range has landed|Prices go back up on Monday}. 
+
+[Shop now](https://www.fennelandfig.example/sale)
+
+=== marketing | 5 | Bramblejet Travel | deals@bramblejet.example | html
+Subject: {Weekend escapes from 499 AED|Your winter sun shortlist|Prices are changing fast: book today}
+Hi there,
+
+{Three nights by the sea from 499 AED|Our prices are changing: book by Friday to keep today's fare|We've picked ten cities for a long weekend}.
+
+[Search flights](https://www.bramblejet.example/deals)
+
+=== other | 5 | Lina Haddad | lina.haddad@mailbox.example | plain
+Subject: {Dinner on Saturday?|Photos from the trip|Quick question}
+Hi Sam,
+
+{Are you free on Saturday evening? We're thinking of the new place by the marina|Finally uploaded the photos, link below. The one with the camel is my favourite|Do you still have my blue jacket?}
+
+Lina
+
+=== other | 4 | Omar Reyes | omar.reyes@mailbox.example | plain
+Subject: {Football on Tuesday|Re: Football on Tuesday|That book I mentioned}
+Hey,
+
+{We're one short for Tuesday at 8. Can you make it?|Pitch is booked, bring a dark shirt|It's called The Salt Road, I'll lend it to you}.
+
+O.
+
+=== other | 1 | Omar Reyes | omar.reyes@mailbox.example | plain
+Subject: my gym just put its prices up
+Hey,
+
+Mine went from 200 to 260 a month, starting 1 June. Can you believe it? Is Ironfern any cheaper? Thinking of cancelling before the 28th.
+
+O.
+
+=== other | 1 | Lina Haddad | lina.haddad@mailbox.example | plain
+Subject: did you cancel that trial?
+You asked me to remind you: cancel your free trial before it renews! No idea which one you meant.
+
+L
+
+=== other | 6 | Swiftparcel | tracking@swiftparcel.example | html
+Subject: {Your parcel is on its way|Delivered: your parcel|We missed you today}
+Hello,
+
+{Your parcel will arrive tomorrow between 10:00 and 14:00|Your parcel was left with reception|We'll try again tomorrow. You can also change the delivery date online}.
+
+[Track parcel](https://www.swiftparcel.example/track)
+
+=== other | 4 | Marina Dental | reception@marinadental.example | plain
+Subject: {Appointment reminder|Time for your check-up}
+Dear Sam,
+
+{This is a reminder of your appointment on Wednesday at 09:30|It has been six months since your last visit. Call us to book a check-up}. Please give us 24 hours' notice if you need to cancel.
+
+Marina Dental
+
+=== other | 5 | Oakridge Residences | management@oakridge.example | plain
+Subject: {Water off on Thursday morning|Lift maintenance|Pool closed for cleaning|Fire drill this week}
+Dear residents,
+
+{The water supply will be off between 09:00 and 12:00 on Thursday|Lift 2 will be out of service on Monday|The pool will be closed for two days|There will be a fire drill at 11:00 on Wednesday}. We apologise for the inconvenience.
+
+Building management
+
+=== other | 1 | Oakridge Residences | management@oakridge.example | plain
+Subject: Updated parking rules for residents
+Dear residents,
+
+From 1 September visitors must register their car at the front desk. Resident permits stay the same and there is no charge.
+
+Building management
+
+=== other | 6 | Quayside Library | noreply@quaysidelibrary.example | plain
+Subject: {Your loan is due soon|A book you reserved is ready|Your library card expires next month}
+Hello Sam,
+
+{"The Glass Orchard" is due back in three days. You can renew it online for free|The book you reserved is ready to collect until Friday|Your library card expires next month. Bring your ID to renew it, free of charge}.
+
+Quayside Library
+
+=== other | 5 | Northlight HR | hr@northlight.example | plain
+Subject: {Public holiday next week|Please submit your timesheet|Team lunch on Thursday|Updated expense policy}
+Hi all,
+
+{The office is closed on Monday for the public holiday|Timesheets are due by 5pm today|Lunch is at 12:30 in the kitchen|The expense policy has been updated. Meals are now covered up to 80 AED per day}.
+
+HR team
+
+=== other | 5 | Halyra | noreply@halyra.example | plain
+Subject: {Your verification code|New sign-in to My Halyra|How did we do?}
+Hello Sam,
+
+{Your code is 481920. It expires in 10 minutes|We noticed a new sign-in to My Halyra from a phone in Dubai. If this was you, ignore this message|Tell us about your recent call. It takes one minute}.
+
+=== other | 4 | Stowpebble | noreply@stowpebble.example | plain
+Subject: {New sign-in to your account|A folder was shared with you|Your storage is 80% full}
+Hi Sam,
+
+{We noticed a new sign-in on a laptop|Lina Haddad shared "Trip photos" with you|You've used 160 GB of 200 GB}.
+
+=== other | 5 | Nibblewagon | orders@nibblewagon.example | html
+Subject: {Your order is on its way|How was your order?|Order confirmed: Tamarind Table}
+Hi Sam,
+
+{Your rider is 10 minutes away|Rate your meal from Tamarind Table|We've received your order. Total 64.00 AED, paid by card ending 5520}.
+
+=== other | 4 | Loftberry | desk@loftberry.example | plain
+Subject: {Wi-Fi password this month|Closed for the holiday|Your booking for Wednesday}
+Hello Sam,
+
+{This month's Wi-Fi password is on the noticeboard|We're closed on Monday and Tuesday|You've booked a desk by the window for Wednesday}.
+
+=== other | 3 | City Utilities Demo | bills@cityutilities.example | plain
+Subject: {Your water and power bill is ready|Planned works in your area}
+Dear customer,
+
+{Your bill for last month is ready to view in the app|We will be working on your street next week. Your supply will not be affected}.
+
+=== marketing | 5 | Cinder Cinema | tickets@cindercinema.example | html
+Subject: {Now showing: The Quiet Tide|Tuesday tickets for 20 AED|Members see it first}
+Hi there,
+
+{Tuesday tickets are 20 AED all month|The Quiet Tide opens on Friday|Join our members' club for early screenings}.
+
+[Book seats](https://www.cindercinema.example/book)
+
+=== marketing | 4 | Pennywhistle Toys | hello@pennywhistletoys.example | html
+Subject: {New puzzles are in|Free gift wrap this week|Clearance corner}
+Hello,
+
+{Free gift wrapping on every order this week|Our new 1,000-piece puzzles have arrived|Up to 60% off the clearance corner}.
+
+[Shop toys](https://www.pennywhistletoys.example/shop)
+
+=== other | 6 | Priya Raman | priya.raman@mailbox.example | plain
+Subject: {Notes from today|Slides for Monday|Lunch?|Running late}
+Hi Sam,
+
+{Notes from today are in the shared folder. Two actions for you, both small|Slides attached. Can you check page 4?|Lunch at 1 by the fountain?|Running ten minutes late, start without me|I've moved our catch-up to 15:00}.
+
+Priya
+
+=== other | 5 | Harbour Running Club | club@harbourrunning.example | plain
+Subject: {Saturday's route|Race day details|Volunteers needed}
+Hello runners,
+
+{Saturday's run starts at 06:30 by the pier. Eight easy kilometres|Collect your race number by Thursday evening|We need four volunteers for the water station|The route changes this week because of road works}.
+
+=== other | 5 | Lantern Language Exchange | meetup@lanternexchange.example | plain
+Subject: {This week's table topics|New venue from October|You're on the waiting list}
+Hi everyone,
+
+{This week's topic is food markets. Bring a story|We've moved to the café next to the station|You're on the waiting list and we'll email you if a place opens up|Free entry as always, no need to register}.
+
+=== other | 5 | Tilda Moss | tilda.moss@mailbox.example | plain
+Subject: {Plants|Keys|Weekend|Thank you!}
+Hey Sam,
+
+{Could you water the plants while I'm away? Back on the 14th|I left the spare keys with reception|Thank you for dinner, it was lovely|Do you want the desk lamp? I'm clearing out before the move}.
+
+Tilda
+
+=== other | 6 | Copperline Cloud Status | status@copperlinecloud.example | plain
+Subject: {Resolved: slow uploads|Investigating: login errors|Scheduled maintenance on Sunday}
+Hello,
+
+{The issue with slow uploads has been resolved|We are investigating login errors for some users|We will carry out maintenance on Sunday from 02:00 to 04:00 UTC|All systems are operating normally again}.

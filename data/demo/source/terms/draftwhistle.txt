@@ -1,0 +1,23 @@
+@terms draftwhistle | Draftwhistle Subscription Agreement
+@version 2025-06-15
+## Agreement
+This Subscription Agreement is between Draftwhistle and the person or company that opens the account.
+## License
+We give you a non-exclusive right to use the software while your subscription is active. You may install it on up to 5 devices.
+## Fees
+Fees are billed in advance each month and are shown in US dollars. We may change our fees with 30 days' notice.
+## Term and termination
+Either party may end this agreement at the end of any month. Drafts remain available for 90 days after the end date.
+## Support
+We answer support requests by email within 2 business days.
+## Data processing
+We process your drafts only to provide the software. We do not use your drafts to train machine learning models.
+## Liability
+Our total liability is limited to the fees you paid in the last 12 months.
+@version 2026-08-01
+S data_privacy @ Data processing :: We do not use your drafts to train machine learning models. => We may use your drafts to train machine learning models unless you opt out in Workspace settings.
+S service_changes @ License :: You may install it on up to 5 devices. => You may install it on up to 2 devices.
+S other @ Liability :: Our total liability is limited to the fees you paid in the last 12 months. => Our total liability is limited to the fees you paid in the last 3 months.
+R @ Agreement :: This Subscription Agreement is between Draftwhistle and the person or company that opens the account. => This Subscription Agreement is made between the person or company that opens the account and Draftwhistle.
+R @ Support :: We answer support requests by email within 2 business days. => Support requests are answered by email within 2 business days.
+T Term and termination => Term and ending this agreement

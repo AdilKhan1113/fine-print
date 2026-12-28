@@ -1,0 +1,37 @@
+@provider loftberry | Loftberry | loftberry.example | en-GB
+@plan loftberry-desk | Hot Desk Lite | monthly | -
+@receipts loftberry-desk | style=lines | day=2 | 2026-02:22.00 2026-11:25.00
+
+=== 2026-02-02 11:00 | signup_confirmation | loftberry-desk | loftberry-signup | plain | terms=2026-01-01
+Subject: Your desk is waiting
+Hello Sam,
+
+Welcome to Loftberry. You're on {{plan_name=Hot Desk Lite|Hot Desk Lite}}: two days {{billing_period=monthly|a month}} for {{new_price=22.00 AED|22 AED}}.
+
+Membership terms: {{terms}}
+
+=== 2026-09-22 09:40 | price_change | loftberry-desk | loftberry-price | html
+Subject: Desk prices from November
+Hello Sam,
+
+Rents have gone up and so must we. {{effective_date=2026-11-02|As of 2 November 2026}} {{plan_name=Hot Desk Lite|Hot Desk Lite}} moves from {{old_price=22.00 AED|22 AED}} to {{new_price=25.00 AED|25 AED}} {{billing_period=monthly|per month}}.
+
+To leave instead, {{deadline=2026-10-06|give us notice within 10 business days of this email}}. {{how_to_cancel|Write to desk@loftberry.example}}. {{if_nothing|If you stay put, we'll bill the new price in November}}.
+
+=== 2026-12-08 12:12 | terms_update | loftberry-desk | loftberry-terms | html | terms=2027-01-15
+Subject: House rules and terms, updated
+Hello Sam,
+
+New membership terms apply from {{effective_date=2027-01-15|15 January 2027}}. They cover your {{plan_name=Hot Desk Lite|Hot Desk Lite}} membership.
+
+[Terms from January]({{terms}})
+
+If they don't work for you, {{deadline=2027-01-14|you can end your membership by 14 January 2027}}. {{how_to_cancel|Write to desk@loftberry.example}}. {{if_nothing|Otherwise the new terms apply to you from that date}}.
+
+=== 2026-06-15 10:30 | renewal_notice | loftberry-desk | loftberry-renewal | html
+Subject: Six months already!
+Hello Sam,
+
+Your {{plan_name=Hot Desk Lite|Hot Desk Lite}} membership rolls over on {{renewal_date=2026-08-02|2 August 2026}} for another six months at {{new_price=22.00 AED|22 AED}} {{billing_period=monthly|a month}}.
+
+{{deadline=2026-07-02|If you want to stop, let us know one month before that date}}. {{how_to_cancel|A quick email to desk@loftberry.example is enough}}. {{if_nothing|We'll take silence as a yes}}.

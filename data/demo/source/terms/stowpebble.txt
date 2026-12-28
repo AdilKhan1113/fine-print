@@ -1,0 +1,25 @@
+@terms stowpebble | Stowpebble Terms and Privacy Policy
+@version 2025-04-01
+## Your account
+You need an account to store files with Stowpebble. Keep your password safe and tell us if you think someone else has used it.
+## Storage limits
+Your plan sets how much you can store. If you go over your limit, you cannot add new files until you free up space.
+## Renewal
+Yearly plans renew automatically on the renewal date. We send a reminder 30 days before each renewal.
+## Refunds
+You can ask for a full refund within 30 days of a yearly payment.
+## Your files
+Your files belong to you. We do not look at the contents of your files.
+## Deleting files
+Deleted files stay in the bin for 30 days and are then removed for good.
+## Inactive accounts
+We may close an account that has not been used for 24 months.
+## Sharing information
+We share information only with companies that help us run the service.
+@version 2026-12-10
+S data_privacy @ Your files :: We do not look at the contents of your files. => We scan the contents of your files to improve our search features.
+S data_privacy @ Sharing information :: We share information only with companies that help us run the service. => We share information with companies that help us run the service and with selected marketing partners.
+S cancellation_refunds @ Refunds :: You can ask for a full refund within 30 days of a yearly payment. => You can ask for a full refund within 14 days of a yearly payment.
+S auto_renewal @ Renewal :: We send a reminder 30 days before each renewal. => We are not required to send a reminder before each renewal.
+R @ Your account :: Keep your password safe and tell us if you think someone else has used it. => Keep your password safe, and let us know if you believe someone else has used it.
+R @ Storage limits :: If you go over your limit, you cannot add new files until you free up space. => Once you reach your limit, you will need to free up space before you can add new files.

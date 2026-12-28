@@ -1,0 +1,21 @@
+@terms quillet | The Morning Quillet Subscriber Terms
+@version 2025-10-01
+## Your subscription
+Your subscription gives you access to the website, the app and the daily newsletter. It is for one reader only.
+## Paying for your subscription
+We take payment at the start of each quarter. Introductory prices apply to the first quarter only.
+## Renewal
+Your subscription renews automatically each quarter.
+## How to cancel
+You can cancel online from your account page at any time. Your access continues until the end of the quarter you have paid for.
+## Comments
+You are responsible for the comments you post. We may remove comments that break our house rules.
+## Your data
+We use your data to manage your subscription and to choose articles you may like.
+## Copyright
+Our articles are protected by copyright. You may share links but not full copies.
+@version 2026-11-15
+S cancellation_refunds @ How to cancel :: You can cancel online from your account page at any time. => To cancel, you must call our customer service team during office hours.
+S data_privacy @ Your data :: We use your data to manage your subscription and to choose articles you may like. => We use your data to manage your subscription, to choose articles you may like and to show you personalised advertising.
+R @ Comments :: We may remove comments that break our house rules. => Comments that break our house rules may be removed.
+R @ Copyright :: You may share links but not full copies. => You are welcome to share links, but not full copies.

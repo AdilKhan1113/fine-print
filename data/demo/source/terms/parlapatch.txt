@@ -1,0 +1,21 @@
+@terms parlapatch | Parlapatch Terms
+@version 2025-12-01
+## Who we are
+Parlapatch is a language learning app. These terms explain what you can expect from us and what we expect from you.
+## Free and Plus
+The free version includes one lesson a day and shows advertising. Plus includes unlimited lessons and no advertising.
+## Paying for Plus
+Plus is billed monthly through the app store or by card. Prices include VAT.
+## Streaks and rewards
+Streaks and gems have no cash value.
+## Cancelling Plus
+You can cancel at any time in Settings. We will refund a payment if you cancel within 48 hours of it.
+## Learning data
+We use your answers to adapt your lessons. We remove your name before we use answers for research.
+## Changes
+We may update these terms. We will tell you in the app before a change takes effect.
+@version 2026-07-01
+R @ Who we are :: These terms explain what you can expect from us and what we expect from you. => These terms say what you can expect from us, and what we expect from you.
+R @ Changes :: We will tell you in the app before a change takes effect. => Before a change takes effect, we will tell you in the app.
+- S cancellation_refunds @ Cancelling Plus :: We will refund a payment if you cancel within 48 hours of it.
+R @ Learning data :: We use your answers to adapt your lessons. => Your answers are used to adapt your lessons.
