@@ -18,7 +18,7 @@ from fineprint.settings import DEMO_NOW, ROOT, Settings
 SETUP = {
     "qwen3.5-4b": (
         "It is a 4-billion-parameter model that ran on a 4-core cloud computer without a graphics card (Ollama 0.40.26, "
-        "4-bit weights, layer `sha256:00fe7986ff5f`). A computer with a graphics card will usually be much faster."
+        "4-bit weights, layer `sha256:00fe7986ff5f`). Other programs were running for part of the time, so these times are on the high side. A graphics card would make it much faster."
     )
 }
 

@@ -41,7 +41,7 @@ _ACTION = re.compile(
     re.I,
 )
 _CHANNEL = re.compile(
-    r">|@|\[\d+\]|\b\d{3}[ -]\d{3}|\b(?:call|phone|email|e-mail|reply|write|visit|online|app|website|page|settings|account"
+    r">|@|\[\d+\]|\b\d{3}[ -]\d{3}|\b(?:call|phone|(?<!of this )e-?mail|reply|write|visit|online|app|website|page|settings"
     r"|profile|portal|branch|desk|reception|counter|in person|form|chat|text|sms|tap|click|open|go to|head to|area)\b",
     re.I,
 )
@@ -110,6 +110,8 @@ _AROUND_NAME = re.compile(
     r"^(?:your|the|our)\s+|\s+(?:plan|membership|subscription|policy|account|line|service|package)s?$"
 )
 
+_DOCUMENT = re.compile(r"\b(?:terms|conditions|agreement|notice|guidelines|rules)$", re.I)
+
 
 def check_text(claim: Claim, line: Line, ctx: Context) -> Value:
     """A name must be in the email word for word. It means the same in whichever line it stands, so a
@@ -118,6 +120,8 @@ def check_text(claim: Claim, line: Line, ctx: Context) -> Value:
     pattern = r"\W+".join(re.escape(w) for w in re.findall(r"\w+", wanted))
     if ">" in claim.value:
         return Value.unknown("the model gave a menu path instead of a name")
+    if _DOCUMENT.search(wanted):
+        return Value.unknown("the model gave the title of a document instead of a plan")
     for here in (line, *ctx.lines.values()) if pattern else ():
         if m := re.search(rf"\b{pattern}\b", here.text, re.I):
             return _found(here, m.start(), m.end(), m.group(), m.group())
