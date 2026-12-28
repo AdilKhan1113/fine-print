@@ -31,6 +31,7 @@ class Progress(BaseModel):
     done: int
     total: int
     failed: int
+    problem: str | None = None
 
 
 class Overview(BaseModel):

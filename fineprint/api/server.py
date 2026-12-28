@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 import logging
 import os
-import shutil
 import threading
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 from email.message import EmailMessage
 from email.policy import SMTP
 from pathlib import Path
@@ -52,7 +52,7 @@ from fineprint.api.models import (
     VoiceIn,
 )  # fmt: skip
 from fineprint.app import App, build_fetcher
-from fineprint.google.connect import Feature, Google, GoogleError
+from fineprint.google.connect import Feature, GoogleError
 from fineprint.google.vault import VaultError
 from fineprint.ingest.models import Message
 from fineprint.ingest.normalise import dedupe, read_file
@@ -100,12 +100,18 @@ class Worker:
             self._thread.start()
 
     def _run(self) -> None:
-        failed = 0
+        failed, problem = 0, None
         try:
             failed = self._app.assistant.process_new(self._step)["failed"]
+            problem = self._app.assistant.problem
         except Exception:
             log.exception("processing stopped")
-        self.progress = self.progress.model_copy(update={"running": False, "failed": failed})
+            problem = (
+                "Reading stopped because of an unexpected error. The terminal has the details."
+            )
+        self.progress = self.progress.model_copy(
+            update={"running": False, "failed": failed, "problem": problem}
+        )
 
     def _step(self, done: int, total: int) -> None:
         self.progress = Progress(running=True, done=done, total=total, failed=0)
@@ -119,8 +125,8 @@ class Worker:
             self._thread.join()
 
 
-def create_api(app: App, google: Google | None = None, start_worker: bool = True) -> FastAPI:
-    store, settings = app.store, app.settings
+def create_api(app: App, start_worker: bool = True) -> FastAPI:
+    store, settings, google = app.store, app.settings, app.google
     registry = Registry(store)
     worker = Worker(app)
 
@@ -206,8 +212,6 @@ def create_api(app: App, google: Google | None = None, start_worker: bool = True
             app.assistant.answer(change_id, decision)
         except NothingToAnswer as exc:
             raise HTTPException(409, str(exc)) from exc
-        except (GoogleError, VaultError) as exc:
-            raise HTTPException(502, str(exc)) from exc
         return change(change_id)
 
     @api.post("/api/changes/{change_id}/actions/{action_id}")
@@ -366,9 +370,17 @@ def create_api(app: App, google: Google | None = None, start_worker: bool = True
             worker.start()
         return {"read": len(messages), "added": added, "repeated": repeated}
 
+    @api.post("/api/process")
+    def process() -> Progress:
+        """Try the mail that could not be read last time again."""
+        worker.start()
+        return worker.progress
+
     @api.post("/api/demo")
     def load_demo() -> dict[str, int]:
-        """The synthetic mailbox that ships with the project."""
+        """The synthetic mailbox that ships with the project. It never mixes with real mail."""
+        if settings.demo_now is None:
+            raise HTTPException(409, "Start Fine Print with --demo to use the demo mailbox.")
         return take_in(list(read_file(settings.data_dir / "demo" / "mailbox.mbox", "demo")))
 
     @api.post("/api/import", max_body_size=MAX_UPLOAD)
@@ -459,17 +471,10 @@ def create_api(app: App, google: Google | None = None, start_worker: bool = True
 
     @api.post("/api/delete")
     def delete(body: DeleteIn) -> Deleted:
-        """Disconnect Google and delete every row, vector, checkpoint, token and saved file."""
         worker.stop()
-        confirmed = google.disconnect() if google else False
-        left = store.delete_everything()
-        folder = settings.var_dir / store.schema
-        files = len(list(folder.iterdir())) if folder.exists() else 0
-        shutil.rmtree(folder, ignore_errors=True)
+        gone = app.forget_everything()
         app.assistant.deps.model = build_model(settings)
-        return Deleted(
-            rows_left=sum(left.values()), files_removed=files, google_confirmed=confirmed
-        )
+        return Deleted(**asdict(gone))
 
     if settings.web_dir.is_dir():
         api.mount("/", StaticFiles(directory=settings.web_dir, html=True), name="web")

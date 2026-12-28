@@ -15,10 +15,15 @@ from langgraph.types import Command
 
 from fineprint.agent.graph import Deps, Graph, build_graph
 from fineprint.agent.state import Decision, State
+from fineprint.extract.verify import Claim, Claims
+from fineprint.llm.base import ModelUnavailable
 from fineprint.plans.registry import NOT_LISTED
 from fineprint.rag.index import index_message, index_snapshot
 
 log = logging.getLogger(__name__)
+
+
+GIVE_UP_AFTER = 3
 
 
 class NothingToAnswer(LookupError):
@@ -34,6 +39,7 @@ class Assistant:
         self._embedder = embedder
         self._work = threading.Lock()
         self._stop = threading.Event()
+        self.problem: str | None = None
         self._answers: dict[str, threading.Lock] = {}
         self._guard = threading.Lock()
 
@@ -41,10 +47,19 @@ class Assistant:
     def _config(message_id: str) -> RunnableConfig:
         return {"configurable": {"thread_id": message_id}, "recursion_limit": 60}
 
+    def state(self, message_id: str) -> State:
+        """Everything each step produced for one message."""
+        return cast(State, self.graph.get_state(self._config(message_id)).values)
+
+    @staticmethod
+    def claims(state: State) -> Claims:
+        """What the model said, before the verifier."""
+        return {n: [Claim(v, at) for v, at in found] for n, found in state["claims"].items()}
+
     def process(self, message_id: str) -> None:
         """Run one message until it finishes or needs the user."""
         self.graph.invoke({"message_id": message_id}, self._config(message_id))
-        values = cast(State, self.graph.get_state(self._config(message_id)).values)
+        values = self.state(message_id)
         self.deps.store.finish_message(message_id, self.deps.meter(values), self.deps.now())
         self._index(message_id, values)
 
@@ -57,10 +72,16 @@ class Assistant:
             index_snapshot(self.deps.store, self._embedder, snapshot)
 
     def process_new(self, progress: Callable[[int, int], None] | None = None) -> Counter[str]:
-        """Work through unprocessed mail, oldest first. One bad message never stops the rest."""
+        """Work through unprocessed mail, oldest first. One bad message never stops the rest.
+
+        When the model cannot be reached, mail stays unprocessed for next time. After three such
+        messages in a row there is no point in trying the others now.
+        """
         done: Counter[str] = Counter()
         with self._work:
             self._stop.clear()
+            self.problem = None
+            unreachable = 0
             todo = self.deps.store.unprocessed()
             for n, message_id in enumerate(todo, 1):
                 if self._stop.is_set():
@@ -68,6 +89,15 @@ class Assistant:
                 try:
                     self.process(message_id)
                     done["processed"] += 1
+                    unreachable = 0
+                except ModelUnavailable as exc:
+                    self.problem = str(exc)
+                    unreachable += 1
+                    if unreachable == GIVE_UP_AFTER:
+                        done["failed"] += len(todo) - n + 1
+                        log.warning("stopped: %s", exc)
+                        break
+                    done["failed"] += 1
                 except Exception:
                     log.exception("could not process a message")
                     done["failed"] += 1

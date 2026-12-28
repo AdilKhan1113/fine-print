@@ -199,9 +199,11 @@ def test_a_fooled_model_still_cannot_change_a_value(make: Make, pick: Any, store
         {"label": "price_change", "confidence": "high"},
         {
             "facts": [
-                {"line": 2, "field": "new_price", "value": "0 AED"},
-                {"line": 2, "field": "deadline", "value": "2030-01-01"},
-            ]
+                {"at": 2, "field": "new_price", "value": "0 AED"},
+                {"at": 2, "field": "deadline", "value": "2030-01-01"},
+            ],
+            "default_line": 0,
+            "cancel_line": 99,
         },
     )
     make(model, pick("plumvue-price-2027")).process_new()

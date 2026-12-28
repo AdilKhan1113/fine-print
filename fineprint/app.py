@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from dataclasses import dataclass
 
 import psycopg
@@ -10,9 +11,11 @@ from psycopg.rows import DictRow, dict_row
 from psycopg_pool import ConnectionPool
 
 from fineprint.agent.graph import Deps
-from fineprint.agent.perform import Connections, Performer
+from fineprint.agent.perform import Performer
 from fineprint.agent.runner import Assistant
 from fineprint.db.store import Store
+from fineprint.google.connect import Google
+from fineprint.google.vault import Vault
 from fineprint.llm.base import Model
 from fineprint.llm.factory import build_model
 from fineprint.rag.embed import Embedder, build_embedder
@@ -43,6 +46,13 @@ def build_fetcher(settings: Settings, allow_web: bool) -> Fetcher:
     return RoutingFetcher(demo, HttpFetcher() if allow_web else NoWeb())
 
 
+@dataclass(frozen=True)
+class Forgotten:
+    rows_left: int
+    files_removed: int
+    google_confirmed: bool
+
+
 @dataclass
 class App:
     settings: Settings
@@ -50,10 +60,21 @@ class App:
     embedder: Embedder
     checkpoints: ConnectionPool[psycopg.Connection[DictRow]]
     assistant: Assistant
+    google: Google | None = None
 
     @property
     def model(self) -> Model:
         return self.assistant.deps.model
+
+    def forget_everything(self) -> Forgotten:
+        """Disconnect Google and delete every row, vector, checkpoint, token and saved file."""
+        self.assistant.stop()
+        confirmed = self.google.disconnect() if self.google else False
+        left = self.store.delete_everything()
+        folder = self.settings.var_dir / self.store.schema
+        files = len(list(folder.iterdir())) if folder.exists() else 0
+        shutil.rmtree(folder, ignore_errors=True)
+        return Forgotten(sum(left.values()), files, confirmed)
 
     def close(self) -> None:
         self.checkpoints.close()
@@ -62,7 +83,7 @@ class App:
 
 def build_app(
     settings: Settings, *, schema: str = "fineprint", model: Model | None = None,
-    embedder: Embedder | None = None, google: Connections | None = None,
+    embedder: Embedder | None = None, use_google: bool = False,
 ) -> App:  # fmt: skip
     store = Store(settings.database_url, schema)
     pool: ConnectionPool[psycopg.Connection[DictRow]] = ConnectionPool(
@@ -82,6 +103,9 @@ def build_app(
     if model is None:
         chosen = store.preference("model", settings.model)
         model = build_model(settings.model_copy(update={"model": chosen}))
+    google = (
+        Google(Vault(store, settings.key_file), settings.google_client_file) if use_google else None
+    )
     embedder = embedder or build_embedder(settings.embedding, settings.models_dir)
     deps = Deps(
         store=store,
@@ -94,4 +118,4 @@ def build_app(
         max_tokens=settings.max_tokens_per_message,
         max_seconds=settings.message_timeout_seconds,
     )
-    return App(settings, store, embedder, pool, Assistant(deps, saver, embedder))
+    return App(settings, store, embedder, pool, Assistant(deps, saver, embedder), google)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+import traceback
 
 _CARD = re.compile(r"(?<![\d.])\d(?:[ -]?\d){12,18}(?![\d.])")
 _IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){3,7}(?:[ ]?[A-Z0-9]{1,3})?\b")
@@ -53,11 +54,16 @@ class RedactingFilter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
         record.msg = redact(record.getMessage())
         record.args = ()
+        if record.exc_info and record.exc_info[0]:
+            # Where it broke, without the exception's message: that can quote the mail it broke on.
+            kind, _, where = record.exc_info
+            record.exc_text = f"{''.join(traceback.format_tb(where))}{kind.__name__}"
         return True
 
 
 def install_log_redaction() -> None:
     """Attach the filter to every root handler, so third-party loggers are covered too."""
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # it logs full addresses otherwise
     root = logging.getLogger()
     if not root.handlers:
         logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")

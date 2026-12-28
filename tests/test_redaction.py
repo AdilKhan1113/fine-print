@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import logging
+import os
+import subprocess
+import sys
 
 from fineprint.safety.redact import RedactingFilter, install_log_redaction, mask_accounts, redact
 
@@ -27,3 +30,21 @@ def test_log_filter_covers_arguments(caplog) -> None:
     install_log_redaction()
     for handler in logging.getLogger().handlers:
         assert sum(isinstance(f, RedactingFilter) for f in handler.filters) == 1
+
+
+def test_a_crash_is_logged_without_the_mail_it_crashed_on() -> None:
+    try:
+        mail = "Dear " + "Sam, your secret is 42"
+        raise ValueError(mail)
+    except ValueError:
+        record = logging.LogRecord("x", 40, "f", 1, "could not process", (), sys.exc_info())
+    RedactingFilter().filter(record)
+    line = logging.Formatter().format(record)
+    assert "test_redaction.py" in line and "ValueError" in line and "Sam" not in line
+
+
+def test_prompt_tracing_stays_off_even_if_the_machine_turns_it_on() -> None:
+    code = "import fineprint; from langsmith.utils import tracing_is_enabled as on; print(on())"
+    env = {**os.environ, "LANGSMITH_TRACING": "true", "LANGCHAIN_TRACING_V2": "true"}
+    got = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)  # noqa: S603
+    assert got.stdout.strip() == "False", got.stderr

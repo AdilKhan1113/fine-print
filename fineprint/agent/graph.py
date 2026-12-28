@@ -8,6 +8,7 @@ resumes the same run for one item. Nothing before that point has any effect outs
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
@@ -21,7 +22,7 @@ from langgraph.types import Command, interrupt
 
 from fineprint.actions.drafts import Voice
 from fineprint.agent.assess import Impact, assess
-from fineprint.agent.perform import PAYLOAD, Performer
+from fineprint.agent.perform import PAYLOAD, NotApproved, Performer
 from fineprint.agent.propose import propose
 from fineprint.agent.state import Decision, State
 from fineprint.classify.models import NOTICES, RELEVANT, Label
@@ -43,6 +44,8 @@ from fineprint.terms.fetch import Fetcher
 from fineprint.terms.service import review_terms
 
 Graph = CompiledStateGraph[State, None, State, State]
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -224,7 +227,12 @@ def build_graph(deps: Deps, checkpointer: BaseCheckpointSaver[Any]) -> Graph:
 
     def perform(state: State) -> State:
         if action_id := state.get("approved_action"):
-            deps.performer.perform(action_id)
+            try:
+                deps.performer.perform(action_id)
+            except NotApproved:
+                raise
+            except Exception:  # recorded as failed; the other suggestions must stay answerable
+                log.exception("an approved action could not be completed")
         return {"approved_action": None}
 
     def finish(state: State) -> State:

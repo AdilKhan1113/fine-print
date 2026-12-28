@@ -12,20 +12,22 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ModelChoice = Literal["replay", "ollama", "anthropic"]
 ROOT = Path(__file__).resolve().parent.parent
+DEMO_NOW = datetime.fromisoformat("2027-02-19T08:00+04:00")
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="FINEPRINT_", env_file=".env", extra="ignore")
 
-    database_url: str = "postgresql://fineprint:fineprint@127.0.0.1:5432/fineprint"
+    database_url: str = "postgresql://fineprint:fineprint@127.0.0.1:5433/fineprint"
     host: str = "127.0.0.1"
     port: int = 8000
+    in_container: bool = False  # set by the Dockerfile; the published port is still 127.0.0.1 only
     data_dir: Path = ROOT / "data"
     var_dir: Path = ROOT / "var"
     web_dir: Path = ROOT / "web" / "dist"
 
     # Models
-    model: ModelChoice = "replay"
+    model: ModelChoice = "ollama"
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3.5:4b"
     ollama_threads: int | None = None  # let Ollama decide
@@ -55,6 +57,11 @@ class Settings(BaseSettings):
 
     def now(self) -> datetime:
         return self.demo_now.astimezone(UTC) if self.demo_now else datetime.now(UTC)
+
+    def for_demo(self) -> Settings:
+        """The synthetic mailbox, with the date fixed and recorded answers unless a model was chosen."""
+        chosen = {} if "model" in self.model_fields_set else {"model": "replay"}
+        return self.model_copy(update={"demo_now": self.demo_now or DEMO_NOW, **chosen})
 
     def today(self) -> date:
         return self.now().astimezone(self.zone).date()

@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from fineprint.db.store import Store
 from fineprint.lines import split_lines
-from fineprint.llm.base import Meter, Model, ModelError
+from fineprint.llm.base import Meter, Model, ModelError, ModelUnavailable
 from fineprint.llm.prompting import as_data
 from fineprint.llm.replay import MissingRecording
 from fineprint.money.dates import show
@@ -154,7 +154,7 @@ def ask(
             question,
             "This demo replays recorded answers and has none for that question. These are the closest passages.",
         )
-    except ModelError as exc:
+    except (ModelError, ModelUnavailable) as exc:
         return _sources_only(
             found, question, f"The model gave no answer ({exc}). These are the closest passages."
         )
