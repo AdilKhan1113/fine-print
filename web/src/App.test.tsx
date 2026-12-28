@@ -148,12 +148,19 @@ describe("ask", () => {
 
 describe("settings", () => {
   it("changes one setting at a time and never offers what is not possible", async () => {
-    const { calls, user } = open("#/settings", { "PATCH settings": { ...settings, model: "ollama" } });
+    const { calls, user } = open("#/settings", { "GET overview": { ...overview, demo: false }, "PATCH settings": { ...settings, model: "ollama" } });
     expect(await screen.findByRole("radio", { name: /Hosted model/ })).toBeDisabled();
     await user.click(screen.getByRole("radio", { name: /Local model/ }));
     expect(await screen.findByText("Saved.")).toBeVisible();
     expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ model: "ollama" });
     expect(screen.getByRole("button", { name: "Get new mail" })).toBeEnabled();
+  });
+
+  it("does not offer Google or an import in the demo", async () => {
+    open("#/settings");
+    expect(await screen.findByText(/start Fine Print without the demo option/)).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Google" })).toBeNull();
+    expect(screen.queryByText(/Import an .mbox/)).toBeNull();
   });
 
   it("deletes only after a second, explicit step", async () => {

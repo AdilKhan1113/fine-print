@@ -4,7 +4,7 @@ import { plural } from "../text";
 
 interface Imported { read: number; added: number; repeated: number }
 
-export function ImportMail({ demo, onChange }: { demo: boolean; onChange: () => void }) {
+export function ImportMail({ demo, loaded = false, onChange }: { demo: boolean; loaded?: boolean; onChange: () => void }) {
   const [said, setSaid] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -29,8 +29,8 @@ export function ImportMail({ demo, onChange }: { demo: boolean; onChange: () => 
     <>
       {demo ? (
         <>
-          <button type="button" disabled={busy} onClick={() => run(api<Imported>("demo", "POST"))}>Load the demo mailbox</button>
-          <p className="small">This is the demo. To read your own mail, start Fine Print without the demo option.</p>
+          {!loaded && <button type="button" disabled={busy} onClick={() => run(api<Imported>("demo", "POST"))}>Load the demo mailbox</button>}
+          <p className="small">This is the demo. To read your own mail or connect Gmail, start Fine Print without the demo option.</p>
         </>
       ) : (
         <label className="button">

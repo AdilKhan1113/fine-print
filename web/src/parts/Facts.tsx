@@ -49,7 +49,7 @@ export function Facts({ fields, active, onActive }: {
                         <span className={whole ? "value long" : "value"}>{f.display}</span>
                       )}
                       <Sure field={f} />
-                      {f.note && <span className="small">{f.note}</span>}
+                      {f.note && <>{" "}<span className="small">{f.note}</span></>}
                     </dd>
                   </div>
                 );

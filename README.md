@@ -135,6 +135,12 @@ an AI.
 
 - It has only been measured on synthetic mail.
 - The small local model misses some facts. You see *unknown* for those, so read the email.
+- It points to the wrong sentence for "if you do nothing" about one time in three. The page always shows the
+  sentence, so you can tell.
+- About one in five changes it reports in the terms is only a re-wording. It missed none of the real ones.
+- The hosted model is built in but has not been measured yet, so `RESULTS.md` has no scores for it.
+- The Gmail and Calendar connection was built from Google's published API description and tested against a
+  stand-in for Google, not yet with a real account.
 - It reads English. Other languages in an email are kept, but not understood.
 - It compares terms with the last version *it* has seen. The first time, it can only point out the clauses that
   matter most.

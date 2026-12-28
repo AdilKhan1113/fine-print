@@ -27,7 +27,8 @@ is either right or wrong, and it is easy to check.
 The headline number is therefore not accuracy. It is the share of *shown* values that are wrong, and it is
 reported next to how many values were found. Deadlines are never taken from the model at all: code
 computes them from the quoted rule and shows the sum. The ablation in `RESULTS.md` scores the same model
-answers with and without the verifier.
+answers with and without the verifier. With the local model, it cuts the wrong values shown from 55 to 10 and
+raises exact matches from 85% to 96%. No wrong deadline was shown.
 
 *Code:* `fineprint/money/deadlines.py`, `fineprint/eval/metrics.py`.
 
@@ -47,7 +48,8 @@ sentences that are left, and a summary with a figure that is not in those senten
 
 *Code:* `fineprint/terms/diff.py`, `fineprint/terms/judge.py`.
 
-*Likely question: where does it fail?* There is one known false alarm in the test data. A sentence was
+*Likely question: where does it fail?* It errs towards showing too much. The local model found all 33 real
+changes, but also reported 8 of 27 re-wordings. One of those would fool any model, because code decides it: a sentence was
 re-worded from a statement into "cannot ... until ...", which adds a negation without changing the meaning.
 The rule was left alone. A false alarm costs a glance and a missed "not" could cost a right, and tuning on
 the test set would make its score worthless.

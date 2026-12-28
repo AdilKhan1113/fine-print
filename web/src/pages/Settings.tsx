@@ -51,10 +51,13 @@ export function Settings({ overview, onChange }: { overview: Overview | null; on
       <section>
         <h2>Your mail</h2>
         <p>{overview ? `${plural(overview.messages, "email")} stored on this computer.` : ""}</p>
-        <ImportMail demo={overview?.demo ?? false} onChange={onChange} />
-        <h3>Google</h3>
+        <ImportMail demo={overview?.demo ?? false} loaded={(overview?.messages ?? 0) > 0} onChange={onChange} />
+      </section>
+
+      {!overview?.demo && <section>
+        <h2>Google</h2>
         {google.problem && <p className="problem">{google.problem}</p>}
-        {!google.configured && !google.problem && !overview?.demo && <p className="small">To connect Gmail, add your own Google client file first. The README lists the steps.</p>}
+        {!google.configured && !google.problem && <p className="small">To connect Gmail, add your own Google client file first. The README lists the steps.</p>}
         <ul className="grants">
           {GOOGLE.map(([feature, name, note]) => (
             <li key={feature}>
@@ -76,7 +79,7 @@ export function Settings({ overview, onChange }: { overview: Overview | null; on
             Get new mail
           </button>
         )}
-      </section>
+      </section>}
 
       <fieldset disabled={busy}>
         <legend>Which model reads your mail</legend>
