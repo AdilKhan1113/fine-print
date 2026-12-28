@@ -13,8 +13,8 @@ from fineprint.app import build_app
 from fineprint.db.store import Store
 from fineprint.ingest.models import Message
 from fineprint.ingest.normalise import dedupe, read_file
-from fineprint.settings import Settings
-from tests.demo import DEMO_NOW, DemoRun
+from fineprint.settings import DEMO_NOW, Settings
+from tests.demo import DemoRun
 from tests.fakes import GoldModel
 
 DEMO = Path(__file__).parent.parent / "data" / "demo"
@@ -53,7 +53,7 @@ def store() -> Iterator[Store]:
 def _run_demo(messages: dict[str, Message], gold: dict[str, dict[str, Any]], var: Path) -> DemoRun:
     settings = Settings(
         database_url=database_url(), demo_now=DEMO_NOW, var_dir=var, embedding="hash"
-    )  # type: ignore[arg-type]
+    )
     app = build_app(
         settings, schema=f"test_{uuid.uuid4().hex[:12]}", model=GoldModel(messages, gold)
     )

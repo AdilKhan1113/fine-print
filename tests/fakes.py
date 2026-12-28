@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 from fineprint.classify.models import Label
 from fineprint.extract.models import FIELDS
+from fineprint.extract.prompts import LINE_NAMES
 from fineprint.extract.service import prepare
 from fineprint.ingest.models import Message
 from fineprint.llm.base import ModelError, T, Usage
@@ -23,8 +24,12 @@ class GoldModel:
     name = "gold"
 
     def __init__(self, messages: dict[str, Message], gold: dict[str, dict[str, Any]]) -> None:
-        prepared = {mid: prepare(m, DUBAI) for mid, m in messages.items()}
-        self._by_text = {p.data: (mid, p.lines) for mid, p in prepared.items()}
+        prepared = [
+            (mid, prepare(m, DUBAI, withhold=withhold))
+            for mid, m in messages.items()
+            for withhold in (True, False)
+        ]
+        self._by_text = {p.data: (mid, p.lines) for mid, p in prepared}
         self._bodies = {mid: m.body for mid, m in messages.items()}
         self._gold = gold
         self._changes = json.loads((DEMO / "gold_terms.json").read_text(encoding="utf-8"))[
@@ -50,14 +55,18 @@ class GoldModel:
 
     def _extract(self, user: str) -> dict[str, Any]:
         row, body, lines = self._find(user)
-        facts = []
+        facts: list[dict[str, Any]] = []
+        sentences: dict[str, int] = {}
         for name in FIELDS[Label(row["label"])]:
             if f := row["fields"].get(name):
                 at = body.index(f["text"])
                 line = next((ln for ln in lines if ln.start <= at < ln.end), None)
-                if line:
-                    facts.append({"line": line.number, "field": name, "value": f["value"]})
-        return {"facts": facts}
+                if line and name in LINE_NAMES:
+                    sentences[LINE_NAMES[name]] = line.number
+                elif line:
+                    facts.append({"at": line.number, "field": name, "value": f["value"]})
+        empty = {ln: 0 for n, ln in LINE_NAMES.items() if n in FIELDS[Label(row["label"])]}
+        return {"facts": facts} | empty | sentences
 
     def _judge(self, user: str) -> dict[str, Any]:
         out = []

@@ -9,8 +9,6 @@ from pathlib import Path
 from fineprint.app import App
 from fineprint.db.store import Store
 
-DEMO_NOW = "2027-02-19T08:00+04:00"
-
 
 @dataclass
 class DemoRun:
