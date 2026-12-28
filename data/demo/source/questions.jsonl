@@ -1,0 +1,41 @@
+{"_notice": "SYNTHETIC DEMO DATA. Questions about fictional companies. 'source' is text the retrieved passages must contain; 'answer' lists strings a right answer must include (one from each inner list)."}
+{"id": "q01", "q": "What's my gym's cancellation fee?", "source": ["cancellation fee of 150 AED"], "answer": [["150"]]}
+{"id": "q02", "q": "How much notice do I have to give Halyra to end my contract?", "source": ["giving us 60 days' notice"], "answer": [["60"]]}
+{"id": "q03", "q": "What happens if I leave my home internet contract early?", "source": ["early termination fee equal to one month's price"], "answer": [["one month"]]}
+{"id": "q04", "q": "What does Halyra charge if a payment fails?", "source": ["late payment fee of 25 AED"], "answer": [["25"]]}
+{"id": "q05", "q": "How long do I have to send the router back?", "source": ["return the router within 14 days"], "answer": [["14"]]}
+{"id": "q06", "q": "Can I pause my gym membership, and what does it cost?", "source": ["Pausing costs 20 AED"], "answer": [["20"]]}
+{"id": "q07", "q": "When can I use the gym with my off-peak membership?", "source": ["between 10:00 and 16:00 on weekdays"], "answer": [["10:00", "10 am", "10am"], ["16:00", "4 pm", "4pm"]]}
+{"id": "q08", "q": "How much is a guest at the co-working space?", "source": ["Guests are charged at 35 AED a day"], "answer": [["35"]]}
+{"id": "q09", "q": "How much notice does Loftberry need before my renewal?", "source": ["two months' notice before the renewal date"], "answer": [["two months", "2 months"]]}
+{"id": "q10", "q": "What does printing cost at Loftberry?", "source": ["1 AED per page"], "answer": [["1 AED"]]}
+{"id": "q11", "q": "How long does my Loftberry membership renew for?", "source": ["renew for another twelve months"], "answer": [["twelve months", "12 months"]]}
+{"id": "q12", "q": "What is the excess on my car insurance?", "source": ["the first 750 AED of any claim"], "answer": [["750"]]}
+{"id": "q13", "q": "How quickly must I report a car accident?", "source": ["any accident within 48 hours"], "answer": [["48"]]}
+{"id": "q14", "q": "Is there a fee if I cancel my car insurance?", "source": ["administration fee of 100 AED"], "answer": [["100"]]}
+{"id": "q15", "q": "How many roadside call-outs does my motor policy cover?", "source": ["covers four call-outs a year"], "answer": [["four", "4"]]}
+{"id": "q16", "q": "Can I get a refund from Stowpebble?", "source": ["full refund within 14 days"], "answer": [["14"]]}
+{"id": "q17", "q": "How long does Stowpebble keep deleted files?", "source": ["stay in the bin for 30 days"], "answer": [["30"]]}
+{"id": "q18", "q": "Does Stowpebble look inside my files?", "source": ["scan the contents of your files"], "answer": [["scan"]]}
+{"id": "q19", "q": "Does Plumvue give refunds if I cancel halfway through a month?", "source": ["do not give refunds for part months"], "answer": [["not", "no", "doesn't", "don't"]]}
+{"id": "q20", "q": "Will I see adverts on Plumvue?", "source": ["may show short advertisements"], "answer": [["advert", "ads"]]}
+{"id": "q21", "q": "Who does Plumvue share my viewing history with?", "source": ["advertising and measurement partners"], "answer": [["advertising"]]}
+{"id": "q22", "q": "Can people in another household use my Plumvue membership?", "source": ["can only be used in one household"], "answer": [["one household", "not", "no", "can't"]]}
+{"id": "q23", "q": "How do I cancel the Morning Quillet?", "source": ["call our customer service team during office hours"], "answer": [["call"]]}
+{"id": "q24", "q": "Can I share my newspaper subscription with my family?", "source": ["It is for one reader only"], "answer": [["one reader", "not", "no", "can't"]]}
+{"id": "q25", "q": "How many songs can I download on Wavelark?", "source": ["download up to 2,000 songs"], "answer": [["2,000", "2000"]]}
+{"id": "q26", "q": "Can I stop Wavelark using my listening history for training?", "source": ["this cannot be turned off"], "answer": [["cannot", "can't", "no"]]}
+{"id": "q27", "q": "How late can I tell Nibblewagon about a wrong order?", "source": ["tell us within 48 hours"], "answer": [["48"]]}
+{"id": "q28", "q": "How are disputes with Nibblewagon settled?", "source": ["arbitrator chosen by Nibblewagon"], "answer": [["arbitrat"]]}
+{"id": "q29", "q": "On how many devices can I install Draftwhistle?", "source": ["install it on up to 2 devices"], "answer": [["2", "two"]]}
+{"id": "q30", "q": "What does the free version of Parlapatch include?", "source": ["one lesson a day"], "answer": [["one lesson"]]}
+{"id": "q31", "q": "When does the new price for Fibre Home 250 start?", "source": ["From 1 March 2027"], "answer": [["1 March 2027"]]}
+{"id": "q32", "q": "By when can I leave Halyra without paying a fee?", "source": ["cancel without a fee until 28 February 2027"], "answer": [["28 February 2027"]]}
+{"id": "q33", "q": "What do all my subscriptions cost a year?", "source": [], "answer": [["6,840"]]}
+{"id": "q34", "q": "How much do I pay for Hot Desk Lite?", "source": [], "answer": [["25 AED"]]}
+{"id": "q35", "q": "What is my landlord's phone number?", "source": [], "answer": null}
+{"id": "q36", "q": "Does my car insurance cover driving in Oman?", "source": [], "answer": null}
+{"id": "q37", "q": "What is Ironfern's joining fee?", "source": [], "answer": null}
+{"id": "q38", "q": "Does Wavelark offer a student discount?", "source": [], "answer": null}
+{"id": "q39", "q": "What is the wifi password at Loftberry?", "source": [], "answer": null}
+{"id": "q40", "q": "How much would Halyra charge for a second router?", "source": [], "answer": null}

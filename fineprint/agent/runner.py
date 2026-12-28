@@ -33,6 +33,7 @@ class Assistant:
         self.graph: Graph = build_graph(deps, checkpointer)
         self._embedder = embedder
         self._work = threading.Lock()
+        self._stop = threading.Event()
         self._answers: dict[str, threading.Lock] = {}
         self._guard = threading.Lock()
 
@@ -59,8 +60,11 @@ class Assistant:
         """Work through unprocessed mail, oldest first. One bad message never stops the rest."""
         done: Counter[str] = Counter()
         with self._work:
+            self._stop.clear()
             todo = self.deps.store.unprocessed()
             for n, message_id in enumerate(todo, 1):
+                if self._stop.is_set():
+                    break
                 try:
                     self.process(message_id)
                     done["processed"] += 1
@@ -70,6 +74,10 @@ class Assistant:
                 if progress:
                     progress(n, len(todo))
         return done
+
+    def stop(self) -> None:
+        """Finish the current message, then stop. The rest stays unprocessed."""
+        self._stop.set()
 
     def answer(self, change_id: int, decision: Decision) -> None:
         """Resume the paused run behind a change with the user's answer."""

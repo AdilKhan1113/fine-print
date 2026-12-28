@@ -53,6 +53,8 @@ def test_all_addresses_are_reserved_for_examples(demo_messages) -> None:
 
 
 def test_terms_have_two_or_three_versions_each() -> None:
-    for folder in (DEMO / "terms").iterdir():
+    folders = [f for f in (DEMO / "terms").iterdir() if f.is_dir()]
+    assert len(folders) == 12
+    for folder in folders:
         assert len(list(folder.glob("*.html"))) in {2, 3}, folder.name
         assert "SYNTHETIC DEMO DATA" in next(folder.glob("*.html")).read_text()

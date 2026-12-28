@@ -160,7 +160,8 @@ class Registry:
             )
         trial_end = ex.day("trial_end_date")
         on_trial = ex.label is Label.SIGNUP_CONFIRMATION and trial_end is not None
-        changed = price is not None and price != plan.price
+        known = plan.price
+        changed = price is not None and (price != known or plan.status != "active")
         updated = plan.model_copy(
             update={
                 "hint": plan.hint or ex.get("account_hint"),
@@ -172,8 +173,9 @@ class Registry:
         )
         self.save(updated)
         if ex.label is Label.SIGNUP_CONFIRMATION:
-            self.record(plan.id, ex.notice_date, "signed up", message.id, price, updated.period)
-        elif changed:
+            kind = "trial started" if on_trial else "signed up"
+            self.record(plan.id, ex.notice_date, kind, message.id, price, updated.period)
+        elif changed or not self.events(plan.id):
             self.record(plan.id, ex.notice_date, "charged", message.id, price, updated.period)
         return plan.id
 

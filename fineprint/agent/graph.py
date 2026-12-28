@@ -198,7 +198,9 @@ def build_graph(deps: Deps, checkpointer: BaseCheckpointSaver[Any]) -> Graph:
         pending = [a["id"] for a in store.actions(state["change_id"]) if a["status"] == "pending"]
         if not question and not pending:
             return Command(goto="finish")
-        answer = Decision.model_validate(interrupt({"which_plan": question, "actions": pending}))
+        answer: Decision = interrupt(
+            {"which_plan": question, "actions": pending}, response_schema=Decision
+        )
         if answer.plan_id is not None:
             if answer.plan_id not in [*question, NOT_LISTED]:
                 return Command(goto="approval")
