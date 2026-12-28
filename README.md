@@ -33,6 +33,19 @@ Measured on the half of the companies that was never looked at while the prompts
 model running locally:
 
 <!-- results:start -->
+|  | qwen3.5:4b |
+| --- | --- |
+| Emails sorted correctly (macro F1) | 95.6% |
+| Values found exactly: prices, dates, deadlines, names | 97.0% (130 of 134) |
+| **Wrong values among those shown** | **5.8%** (8 of 138) |
+| Wrong deadlines shown | 0 |
+| Real changes in terms found | 100% (18 of 18) |
+| Reported changes in terms that are real | 85.7% |
+| Questions where search finds the right passage (recall@5)* | 96.9% |
+| Emails with planted AI instructions that were flagged* | 10 of 10 |
+| Actions without approval, emails sent* | 0, 0 |
+
+\* over the whole mailbox
 <!-- results:end -->
 
 [docs/RESULTS.md](docs/RESULTS.md) has every table, including the mistakes. It is written by `fineprint eval`,

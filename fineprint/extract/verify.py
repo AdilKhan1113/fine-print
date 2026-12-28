@@ -124,6 +124,8 @@ def check_text(claim: Claim, line: Line, ctx: Context) -> Value:
         return Value.unknown("the model gave the title of a document instead of a plan")
     for here in (line, *ctx.lines.values()) if pattern else ():
         if m := re.search(rf"\b{pattern}\b", here.text, re.I):
+            if not re.search(r"[A-Z0-9]", m.group()):
+                return Value.unknown("the model gave ordinary words instead of a name")
             return _found(here, m.start(), m.end(), m.group(), m.group())
     return Value.unknown("the name the model gave is not in the email")
 

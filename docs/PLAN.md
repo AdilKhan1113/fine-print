@@ -50,7 +50,7 @@ quoted rule and shows the arithmetic.
    provider into `dev` (used while writing prompts) and `test` (not looked at until the prompts were
    frozen). Results are reported for both. It is still synthetic, and real mail will be messier.
 7. **"Human spot-check of 15 answers by the owner"** can only be done by the owner. The code prepares
-   the sheet and reads it back; `RESULTS.md` says "pending" until it is filled in.
+   the sheet and reads it back; `RESULTS.md` says that it is not done until it is filled in.
 8. **One yearly total across currencies would need exchange rates.** Totals are shown per currency.
 9. **A demo inbox needs a fixed "today".** Demo mode pins the clock to 19 February 2027 and shows it.
 

@@ -239,6 +239,7 @@ OTHER_LINES = (
         ("plan_name", "Gold", 1, OTHER_LINES, "Gold"),
         ("plan_name", "Old", 1, OTHER_LINES, None),
         ("plan_name", "Settings > Plan", 5, OTHER_LINES, None),
+        ("plan_name", "new version", 1, "The new version applies soon.", None),
         ("plan_name", "Gold Terms", 1, "Our Gold Terms are changing.", None),
         # An amount is only taken from another line if it is the only one and its role is stated.
         (
