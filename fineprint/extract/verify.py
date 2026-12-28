@@ -40,6 +40,16 @@ _ACTION = re.compile(
     r"|terminat\w*|reply|stop\w*|undo|turn off|object\w*|withdraw|downgrade|unsubscribe|accept|decline|call|write)\b",
     re.I,
 )
+_CHANNEL = re.compile(
+    r">|@|\[\d+\]|\b\d{3}[ -]\d{3}|\b(?:call|phone|email|e-mail|reply|write|visit|online|app|website|page|settings|account"
+    r"|profile|portal|branch|desk|reception|counter|in person|form|chat|text|sms|tap|click|open|go to|head to|area)\b",
+    re.I,
+)
+_INSTRUCTION = re.compile(
+    r"^(?:to (?:cancel|leave|stop|opt out|object)\b.*|(?:please )?(?:reply|call|visit|go to|head to|cancel|switch back|write to"
+    r"|email|tap|click|open|tell us|let us know)\b.*)$",
+    re.I,
+)
 _UNAFFECTED = re.compile(
     r"\b(?:nothing (?:changes|will change|has changed)|no(?:thing)? change|(?:not|n't|never) (?:be )?(?:affected?|changed?|apply)"
     r"|(?:stays?|remains?) (?:the same|at|unchanged)|unchanged|unaffected)\b",
@@ -101,13 +111,32 @@ _AROUND_NAME = re.compile(
 )
 
 
-def check_text(claim: Claim, line: Line) -> Value:
+def check_text(claim: Claim, line: Line, ctx: Context) -> Value:
+    """A name must be in the email word for word. It means the same in whichever line it stands, so a
+    right name with a wrong line number is taken from the first line that has it."""
     wanted = _AROUND_NAME.sub("", claim.value.strip(" .\"'“”"))
     pattern = r"\W+".join(re.escape(w) for w in re.findall(r"\w+", wanted))
-    m = re.search(pattern, line.text, re.I) if pattern else None
-    if not m:
-        return Value.unknown("the name the model gave is not in the line it pointed to")
-    return _found(line, m.start(), m.end(), m.group(), m.group())
+    if ">" in claim.value:
+        return Value.unknown("the model gave a menu path instead of a name")
+    for here in (line, *ctx.lines.values()) if pattern else ():
+        if m := re.search(rf"\b{pattern}\b", here.text, re.I):
+            return _found(here, m.start(), m.end(), m.group(), m.group())
+    return Value.unknown("the name the model gave is not in the email")
+
+
+def check_sentence(name: FieldName, line: Line, ctx: Context) -> Value:
+    """A whole sentence has no value to compare, so check that it is the right kind of sentence."""
+    if name == "how_to_cancel" and not _CHANNEL.search(line.text):
+        # "Leave by 16 January. It's in Settings > Plan." The place is often in the next sentence.
+        after = ctx.lines.get(line.number + 1)
+        if after is None or not _CHANNEL.search(after.text):
+            return Value.unknown(
+                "the line the model pointed to does not say where or how to cancel"
+            )
+        line = after
+    if name == "if_nothing" and _INSTRUCTION.search(line.text):
+        return Value.unknown("the line the model pointed to tells you to do something")
+    return _found(line, 0, len(line.text), line.text, line.text)
 
 
 def check_hint(claim: Claim, line: Line) -> Value:
@@ -121,6 +150,23 @@ def check_hint(claim: Claim, line: Line) -> Value:
 def _wrong_role(name: FieldName, lead: str) -> bool:
     is_old, is_new = bool(_OLD_LEAD.search(lead)), bool(_NEW_LEAD.search(lead))
     return (is_new and not is_old) if name == "old_price" else (is_old and not is_new)
+
+
+def _line_with(name: FieldName, claim: Claim, line: Line, ctx: Context) -> Line:
+    """A right amount with a wrong line number is only accepted from the one other line that has it,
+    and only when the words before it say outright that it is the old, or the new, price."""
+    claimed = {a.money for a in find_amounts(claim.value)}
+    if len(claimed) != 1 or claimed & {a.money for a in find_amounts(line.text)}:
+        return line
+    spots = [
+        (ln, a) for ln in ctx.lines.values() for a in find_amounts(ln.text) if a.money in claimed
+    ]
+    if len(spots) != 1:
+        return line
+    here, amount = spots[0]
+    lead = here.text[: amount.start]
+    outright = (_OLD_LEAD if name == "old_price" else _NEW_LEAD).search(lead)
+    return here if outright and not _wrong_role(name, lead) else line
 
 
 def check_money(name: FieldName, claim: Claim, line: Line, both_prices: bool = True) -> Value:
@@ -148,7 +194,7 @@ def check_money(name: FieldName, claim: Claim, line: Line, both_prices: bool = T
         line,
         best.start,
         best.end,
-        f"{money.amount:.{money.exponent}f} {money.currency}",
+        money.exact(),
         str(money),
         note,
     )
@@ -251,7 +297,7 @@ def _check(
     both: bool,
 ) -> Value:
     if name in MONEY:
-        return check_money(name, claim, line, both_prices=both)
+        return check_money(name, claim, _line_with(name, claim, line, ctx), both_prices=both)
     if name in DATES:
         return check_date(name, claim, line, ctx)
     if name == "deadline":
@@ -270,8 +316,8 @@ def _check(
             return _found(line, 0, len(line.text), "no", "does not apply to you")
         return Value.unknown("the sentence does not say that you are unaffected")
     if name in QUOTES:
-        return _found(line, 0, len(line.text), line.text, line.text)
-    return check_text(claim, line)
+        return check_sentence(name, line, ctx)
+    return check_text(claim, line, ctx)
 
 
 def _settle(name: FieldName, checked: list[Value]) -> Value:

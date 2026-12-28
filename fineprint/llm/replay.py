@@ -15,10 +15,10 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from fineprint.llm.base import Model, ModelError, T, Usage
+from fineprint.llm.base import Model, ModelError, ModelUnavailable, T, Usage
 
 
-class MissingRecording(ModelError):
+class MissingRecording(ModelUnavailable):
     """This exact prompt was never recorded."""
 
 
@@ -65,6 +65,7 @@ class RecordingModel:
         self._inner = inner
         self._path = path
         self._rows = _load(path)
+        self._used: set[str] = set()
         self._lock = threading.Lock()
         path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -74,12 +75,17 @@ class RecordingModel:
 
     def ask(self, task: str, system: str, user: str, schema: type[T]) -> tuple[T, Usage]:
         key = prompt_key(task, system, user, schema)
+        self._used.add(key)
         if row := self._rows.get(key):
             if row.get("error"):
                 raise ModelError(row["error"])
             usage = Usage(task, row["model"], row["in"], row["out"], row["seconds"])
             return schema.model_validate(row["answer"]), usage
-        answer, usage = self._inner.ask(task, system, user, schema)
+        try:
+            answer, usage = self._inner.ask(task, system, user, schema)
+        except ModelError as exc:  # a real outcome too: without it the demo would end differently
+            self._save({"key": key, "task": task, "model": self.name, "error": str(exc)})
+            raise
         self._save(
             {
                 "key": key,
@@ -92,6 +98,15 @@ class RecordingModel:
             }
         )
         return answer, usage
+
+    def prune(self) -> int:
+        """Forget answers to prompts that no longer exist. Call it after a complete run only."""
+        with self._lock:
+            stale = self._rows.keys() - self._used
+            self._rows = {k: r for k, r in self._rows.items() if k in self._used}
+            text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in self._rows.values())
+            self._path.write_text(text, encoding="utf-8")
+        return len(stale)
 
     def _save(self, row: dict[str, Any]) -> None:
         with self._lock:

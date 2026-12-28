@@ -80,6 +80,10 @@ class Money:
         if self.currency != other.currency:
             raise ValueError(f"cannot combine {self.currency} and {other.currency}")
 
+    def exact(self) -> str:
+        """Always with decimals and without separators, for comparing: "1200.00 AED"."""
+        return f"{self.amount:.{self.exponent}f} {self.currency}"
+
     def __str__(self) -> str:
         """``1,200 AED`` or ``12.75 AED``. Whole amounts drop the decimals."""
         if self.exponent == 0 or self.minor % 10**self.exponent == 0:

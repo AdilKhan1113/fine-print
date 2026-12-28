@@ -75,13 +75,13 @@ def test_correct_claims_survive_with_exact_spans(
     ("name", "value", "line", "why"),
     [
         ("new_price", "249 AED", 2, "not in the line"),
-        ("new_price", "229 AED", 1, "not in the line"),
+        ("new_price", "999 AED", 1, "not in the line"),
         ("new_price", "229 USD", 2, "not in the line"),
         ("effective_date", "2027-03-02", 1, "not in the line"),
         ("effective_date", "2027-02-28", 3, "cancellation deadline"),
         ("deadline", "2027-05-05", 5, "does not say what you can do"),
         ("account_hint", "4418", 1, "not in the line"),
-        ("plan_name", "Platinum", 1, "not in the line"),
+        ("plan_name", "Platinum", 1, "not in the email"),
         ("plan_name", "Gold", 99, "does not exist"),
         ("affects_user", "no", 4, "does not say that you are unaffected"),
     ],
@@ -223,3 +223,43 @@ def test_limits_stop_the_model_from_being_asked(demo_messages: dict[str, Message
         model = ScriptedModel({"facts": []})
         got, _ = extract(prepared, Label.PRICE_CHANGE, model, meter)
         assert model.prompts == [] and got.fields["new_price"].status == "unknown"
+
+
+OTHER_LINES = (
+    "Your bill will look different. The price of Gold goes up to 29 AED a month. You currently pay 25 AED. "
+    "Leave by 9 May 2026 to avoid it. It's in Settings > Plan. Reply STOP to 5005 to leave. "
+    "Otherwise your plan continues. A coffee is 25 AED here."
+)
+
+
+@pytest.mark.parametrize(
+    ("name", "value", "line", "text", "want"),
+    [
+        # A name means the same wherever it stands, so a wrong line number is put right.
+        ("plan_name", "Gold", 1, OTHER_LINES, "Gold"),
+        ("plan_name", "Old", 1, OTHER_LINES, None),
+        ("plan_name", "Settings > Plan", 5, OTHER_LINES, None),
+        # An amount is only taken from another line if it is the only one and its role is stated.
+        (
+            "old_price",
+            "25 AED",
+            2,
+            OTHER_LINES.removesuffix(" A coffee is 25 AED here."),
+            "25.00 AED",
+        ),
+        ("old_price", "25 AED", 2, OTHER_LINES, None),
+        ("new_price", "25 AED", 1, OTHER_LINES.removesuffix(" A coffee is 25 AED here."), None),
+        # Whole sentences must be the right kind of sentence.
+        ("how_to_cancel", "", 4, OTHER_LINES, "It's in Settings > Plan."),
+        ("how_to_cancel", "", 1, OTHER_LINES, None),
+        ("if_nothing", "", 6, OTHER_LINES, None),
+        ("if_nothing", "", 7, OTHER_LINES, "Otherwise your plan continues."),
+    ],
+)
+def test_a_wrong_line_number_is_only_put_right_when_there_is_no_doubt(
+    name: FieldName, value: str, line: int, text: str, want: str | None
+) -> None:
+    got = check(name, value, line, context(text, date(2026, 4, 9)))
+    assert got.value == want, got.reason
+    if want is not None:
+        assert got.start is not None and text[got.start : got.end].startswith(want.split(".")[0])

@@ -5,16 +5,17 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from zoneinfo import ZoneInfo
 
+from annotated_types import Len
 from pydantic import BaseModel, create_model
 
 from fineprint.classify.models import Classification, ClassifyAnswer, Label
 from fineprint.classify.prefilter import prefilter
 from fineprint.classify.prompts import CLASSIFY_SYSTEM, classify_user
 from fineprint.extract.models import FIELDS, Extraction, FieldName, Value
-from fineprint.extract.prompts import EXTRACT_SYSTEM, extract_user
+from fineprint.extract.prompts import EXTRACT_SYSTEM, GUIDE, LINE_NAMES, extract_user
 from fineprint.extract.receipts import read_receipt
 from fineprint.extract.verify import Claim, Claims, Context, verify
 from fineprint.ingest.models import Link, Message
@@ -31,12 +32,17 @@ _TERMS = re.compile(r"terms|conditions|agreement|policy|wording|legal", re.I)
 def schema_for(label: Label) -> type[BaseModel]:
     """A list of facts. Small models fill a list well, but leave most of a wide form empty.
 
-    The line number comes first because models write in schema order, and finding the sentence
-    before reading it works better than the other way round.
+    Models write in schema order, and Ollama sorts the names, so the names here are also in alphabetical
+    order: where a fact is comes before what it says. Whole-sentence fields are required line numbers
+    of their own, because in the list a small model forgot them. The list has a limit, because without
+    one a small model can repeat itself until it runs out of tokens.
     """
-    names: Any = Literal[FIELDS[label]]
-    fact = create_model("Fact", line=(int, ...), field=(names, ...), value=(str, ...))
-    return create_model(f"Extract_{label.value}", facts=(list[fact], ...))
+    names = tuple(n for n in FIELDS[label] if n in GUIDE)
+    field: Any = Literal[names]
+    fact = create_model("Fact", at=(int, ...), field=(field, ...), value=(str, ...))
+    lines: dict[str, Any] = {ln: (int, ...) for n, ln in LINE_NAMES.items() if n in FIELDS[label]}
+    facts: Any = Annotated[list[fact], Len(max_length=len(names) + 2)]
+    return create_model(f"Extract_{label.value}", **lines, facts=(facts, ...))
 
 
 @dataclass(frozen=True)
@@ -132,7 +138,10 @@ def ask_claims(prepared: Prepared, label: Label, model: Model, meter: Meter) -> 
     meter.add(usage)
     claims: Claims = {name: [] for name in names}
     for fact in getattr(answer, "facts", []):
-        claims[fact.field].append(Claim(fact.value, fact.line))
+        claims[fact.field].append(Claim(fact.value, fact.at))
+    for name, attribute in LINE_NAMES.items():
+        if line := getattr(answer, attribute, 0):
+            claims[name].append(Claim("", line))
     return claims
 
 

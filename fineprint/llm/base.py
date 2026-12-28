@@ -27,7 +27,11 @@ PRICES: dict[str, tuple[float, float]] = {
 
 
 class ModelError(Exception):
-    """The model gave no usable answer. Callers must treat the result as unknown."""
+    """The model answered, but not usefully. Callers must treat the result as unknown."""
+
+
+class ModelUnavailable(Exception):
+    """The model could not be reached. Callers must leave the work for later, not call it unknown."""
 
 
 @dataclass(frozen=True)
@@ -110,7 +114,9 @@ class ChatModel:
             try:
                 result: Any = runnable.invoke([SystemMessage(system), HumanMessage(user)])
             except Exception as exc:  # provider errors have no common base class
-                raise ModelError(f"{self._name} failed: {type(exc).__name__}") from exc
+                raise ModelUnavailable(
+                    f"{self._name} is not answering ({type(exc).__name__})"
+                ) from exc
             raw = result["raw"]
             meta = raw.usage_metadata or {}
             tokens_in += meta.get("input_tokens", 0)
