@@ -56,7 +56,7 @@ export const detail: Detail = {
 };
 export const overview: Overview = {
   today: "2027-02-19", demo: true, model: "recorded", model_choice: "replay", messages: 400, attention: 1,
-  totals: [{ currency: "AED", minor: 684000, text: "6,840 AED" }], progress: { running: false, done: 0, total: 0, failed: 0 },
+  totals: [{ currency: "AED", minor: 684000, text: "6,840 AED" }], progress: { running: false, done: 0, total: 0, failed: 0, problem: null },
 };
 export const plan: Plan = {
   id: "halyra-fibre", provider: "Halyra", name: "Fibre Home 250", hint: "4417", price: "199 AED", amount: "199.00", currency: "AED",

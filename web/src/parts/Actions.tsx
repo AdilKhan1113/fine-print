@@ -99,6 +99,7 @@ function Outcome({ action }: { action: Action }) {
   if (status !== "done") return <p className="outcome">Approved.</p>;
   if (kind === "review_plan") return <p className="outcome">Marked in <a href="#/plans">My plans</a>.</p>;
   const file = <a href={`/api/actions/${action.id}/file`} download>{kind === "reminder" ? "Download the .ics file" : "Download the .eml file"}</a>;
+  if (result?.problem) return <p className="outcome">{result.problem} Nothing has been sent. {file}</p>;
   if (kind === "reminder")
     return <p className="outcome">{result?.calendar_event ? "Added to your “Fine Print reminders” calendar. " : "Reminder ready. Open the file to add it to your calendar. "}{file}</p>;
   return <p className="outcome">{result?.gmail_draft ? "Saved in your Gmail drafts. " : "Draft ready. "}Nothing has been sent. {file}</p>;

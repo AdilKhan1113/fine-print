@@ -81,7 +81,7 @@ export interface Action {
   why: string;
   status: "pending" | "approved" | "rejected" | "done" | "failed";
   decided_at: string | null;
-  result: { file?: string; calendar_event?: string | null; gmail_draft?: string | null } | null;
+  result: { file?: string; calendar_event?: string | null; gmail_draft?: string | null; problem?: string } | null;
 }
 
 export interface Plan {
@@ -142,7 +142,7 @@ export interface Overview {
   messages: number;
   attention: number;
   totals: Total[];
-  progress: { running: boolean; done: number; total: number; failed: number };
+  progress: { running: boolean; done: number; total: number; failed: number; problem: string | null };
 }
 
 export interface Citation {

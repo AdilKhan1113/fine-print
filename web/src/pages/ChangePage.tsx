@@ -91,8 +91,8 @@ export function ChangePage({ id, onChange }: { id: string; onChange: () => void 
       </div>
 
       {data.terms && (
-        <section>
-          <h2>{data.terms.status === "compared" ? "What changed in the terms" : "The terms"}</h2>
+        <section aria-labelledby="terms">
+          <h2 id="terms">{data.terms.status === "compared" ? "What changed in the terms" : "The terms"}</h2>
           <TermsDiff terms={data.terms} />
           <Notice />
         </section>

@@ -13,7 +13,7 @@ export function Inbox({ overview, onChange }: { overview: Overview | null; onCha
   const changes = useApi<Change[]>(`changes?after=${running ? Math.floor(done / 25) : "all"}`);
   const [older, setOlder] = useState(false);
   if (!overview) return null;
-  if (overview.messages === 0) return <Empty onChange={onChange} />;
+  if (overview.messages === 0) return <Empty demo={overview.demo} onChange={onChange} />;
   const all = changes.data ?? [];
   const now = all.filter((c) => c.needs_attention);
   const ask = all.filter((c) => !c.needs_attention && c.which_plan.length > 0 && !c.closed);

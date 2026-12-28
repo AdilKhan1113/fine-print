@@ -42,9 +42,12 @@ describe("changes", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Fine Print is not answering");
   });
 
-  it("explains why the demo cannot read other mail", async () => {
-    open("", { "GET overview": { ...overview, progress: { running: false, done: 5, total: 5, failed: 5 } } });
-    expect(await screen.findByText(/only has recorded answers for the demo mailbox/)).toBeVisible();
+  it("says which mail is still unread, why, and lets the user try again", async () => {
+    const progress = { running: false, done: 5, total: 5, failed: 5, problem: "local-model is not answering" };
+    const { calls, user } = open("", { "GET overview": { ...overview, progress }, "POST process": progress });
+    expect(await screen.findByText(/5 emails could not be read yet. The reason: local-model is not answering/)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(calls.some((c) => c.path === "process")).toBe(true);
   });
 });
 

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { useApi } from "./api";
+import { api, useApi } from "./api";
 import { Ask } from "./pages/Ask";
 import { ChangePage } from "./pages/ChangePage";
 import { Inbox } from "./pages/Inbox";
 import { Plans } from "./pages/Plans";
 import { Settings } from "./pages/Settings";
-import { day } from "./text";
+import { day, plural } from "./text";
 import type { Overview } from "./types";
 
 const PAGES = [
@@ -82,13 +82,15 @@ export function App() {
             <progress value={data.progress.done} max={data.progress.total || 1} aria-label="Mail read" />
           </p>
         )}
-        {data && !running && data.progress.failed > 0 && (
-          <p className="problem" role="status">
-            {data.progress.failed} emails could not be read by the model.{" "}
-            {data.model_choice === "replay"
-              ? "The demo only has recorded answers for the demo mailbox. Choose a local or hosted model in Settings to read your own mail."
-              : "They will be tried again the next time you import mail or start Fine Print."}
-          </p>
+        {data && !running && (data.progress.failed > 0 || data.progress.problem) && (
+          <div className="problem" role="status">
+            <p>
+              {data.progress.failed > 0 && `${plural(data.progress.failed, "email")} could not be read yet. `}
+              {data.progress.problem && `The reason: ${data.progress.problem}. `}
+              Check the model in <a href="#/settings">Settings</a>, then try again.
+            </p>
+            <button type="button" onClick={() => void api("process", "POST").then(reload)}>Try again</button>
+          </div>
         )}
         {page === "" && <Inbox overview={data} onChange={reload} />}
         {page === "change" && <ChangePage key={id} id={id} onChange={reload} />}
