@@ -15,9 +15,9 @@ small print. Every figure it shows links to the sentence it came from, or is sho
 | M5 | Gmail connector, optional calendar, all UI screens | Playwright demo passes |
 | M6 | Full evaluation with ablations, docs, `docker compose up` | Deliverables checklist |
 
-**Status:** all six milestones are built and their checks pass. Two things need the owner: the human
-spot-check of 15 answers (`docs/spot-check.csv`), and trying the Gmail connection with a real account. The
-hosted model has not been scored yet, because that needs an API key.
+**Status:** all six milestones are built and their checks pass, and the owner has done the human spot-check
+of 15 answers (`docs/spot-check.csv`). Two things are open: trying the Gmail connection with a real account,
+and scoring the hosted model, which needs an API key.
 
 ## The one design rule
 
