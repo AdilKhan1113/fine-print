@@ -148,6 +148,18 @@ an AI.
 - Yearly totals are kept per currency. There is no conversion.
 - The database is not encrypted. Use disk encryption.
 
+## How this was built
+
+- **The owner wrote [the plan](docs/SPEC.md)** before any code existed: what the app does, the safety rules, how it
+  is tested, and what counts as done.
+- **An AI coding assistant, Claude Code, wrote the code from that plan**, along with the tests, the synthetic mail and
+  the documents. It also made the smaller technical choices, which [DECISIONS.md](docs/DECISIONS.md) records.
+- **The owner checked 15 answers by hand** against the sentences they quote
+  ([the sheet](docs/spot-check.csv)), and runs the demo on their own computer.
+
+One example of the plan changing: it asked the model for the exact character position of every value. Models are bad at
+counting characters, so the model gives a line number instead, and code finds the position.
+
 ## Development
 
 ```bash
@@ -168,6 +180,6 @@ Tests never call a real model.
 | `npm --prefix web test` | Unit tests of the page |
 | `npm --prefix web run e2e` | Browser tests against a freshly started demo |
 
-[Decisions](docs/DECISIONS.md) · [Plan](docs/PLAN.md) · [Interview notes](docs/INTERVIEW-NOTES.md)
+[Original plan](docs/SPEC.md) · [Milestones](docs/PLAN.md) · [Decisions](docs/DECISIONS.md) · [Interview notes](docs/INTERVIEW-NOTES.md)
 
 MIT licence.

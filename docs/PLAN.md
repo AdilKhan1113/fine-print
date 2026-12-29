@@ -1,5 +1,7 @@
 # Plan
 
+This is the working plan for the build. The owner's original plan is in [SPEC.md](SPEC.md).
+
 Fine Print reads "we're updating our terms", "your price is changing" and "your membership renews
 soon" emails and answers: what changed for me, what can I do and by when, and what else moved in the
 small print. Every figure it shows links to the sentence it came from, or is shown as unknown.
